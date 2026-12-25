@@ -1,0 +1,27 @@
+brand,inn,fda_app_num,fda_first_bc_date,initial_bc_pathway,aa_subpart_he_pmr,fdaaa_505o_safety_pmr,prea_505b_pediatric_pmr,total_statutory_pmr,sec506b_clinical_pmc,legacy_prefdaaa_clinical_pmc,total_clinical_pmc,total_clinical_pmr_pmc,non506b_cmc_assay_pmc,grand_total_obligations,anchor_ids,letter_notes
+ABRAXANE,paclitaxel protein-bound,NDA021660,2005-01-07,Regular,0,0,0,0,0,2,2,2,0,2,Items 1-2 (2005-01-07),Pre-FDAAA clinical PMCs: CA012-0 OS & hepatic impairment PK; PREA waived.
+TYKERB,lapatinib,NDA022059,2007-03-13,Regular,0,0,0,0,0,4,4,4,0,4,Items 1-4 (2007-03-13),"Pre-FDAAA clinical PMCs: CYP3A4, CYP2C8, P-gp DDI & OS survival analysis; PREA waived."
+IXEMPRA,ixabepilone,NDA022065,2007-10-16,Regular,0,0,0,0,0,5,5,5,1,6,Items 1-6 (2007-10-16),"Pre-FDAAA: 5 clinical/PK PMCs (#1-#5 incl. CA163046, rifampin DDI, P-gp) + 1 packaging CMC (#6); PREA waived."
+AVASTIN,bevacizumab,BLA125085,2008-02-22,Accelerated,1,0,0,1,3,0,3,4,0,4,"Items 1-4 (BL125085/91, 2008-02-22)","1 AA Subpart E PMR (#1 BO17708/AVADO + AVF3694g/RIBBON-1) + 3 506B clinical PMCs (#2 RIBBON-2, #3 BO20231, #4 CALGB 40503); PREA waived."
+HALAVEN,eribulin,NDA201532,2010-11-15,Regular,0,1,0,1,2,0,2,3,1,4,1689-1..4 (2010-11-15),1 505(o) safety PMR (1689-1) + 2 506B clinical PMCs (1689-2/3) + 1 non-506B CMC (1689-4); PREA waived.
+PERJETA,pertuzumab,BLA125409,2012-06-08,Regular,0,1,0,1,2,0,2,3,13,16,"Items 1-16 (BLA125409/0, 2012-06-08)","1 505(o) safety PMR (#1 10-yr Pregnancy Registry) + 2 506B clinical PMCs (#15 PERTAIN, #16 CLEOPATRA OS) + 13 non-506B CMC (#2-#14); PREA waived."
+AFINITOR,everolimus,NDA022334,2012-07-20,Regular,0,0,0,0,2,0,2,2,0,2,"1899-1..2 (NDA022334/S-016, 2012-07-20)",2 506B clinical PMCs (1899-1/2); PREA waived.
+KADCYLA,ado-trastuzumab emtansine,BLA125427,2013-02-22,Regular,0,5,0,5,0,0,0,5,10,15,"Items 1-15 (BLA125427/0, 2013-02-22)","Visually verified scanned pp.5-10: 5 505(o) PMRs (#1 Pregnancy Registry, #2 SMCC, #3 iCIEF, #4 DM1 safety, #5 hepatic PK) + 10 non-506B PMCs (#6-#14 CMC, #15 TH3RESA/EMILIA exposure-response); PREA waived."
+IBRANCE,palbociclib,NDA207103,2015-02-03,Accelerated,1,1,0,2,2,0,2,4,0,4,2860-1..4 (2015-02-03),1 AA Subpart H PMR (2860-1 PALOMA-2) + 1 505(o) safety PMR (2860-2) + 2 506B clinical PMCs (2860-3/4); PREA waived.
+KISQALI,ribociclib,NDA209092,2017-03-13,Regular,0,2,0,2,1,0,1,3,1,4,3168-1..4 (2017-03-13),2 505(o) safety PMRs (3168-1/2) + 1 506B clinical PMC (3168-3) + 1 non-506B CMC (3168-4); PREA waived.
+NERLYNX,neratinib,NDA208051,2017-07-17,Regular,0,2,0,2,3,0,3,5,0,5,3223-1..5 (2017-07-17),2 505(o) safety PMRs (3223-1/2) + 3 506B clinical PMCs (3223-3..5); PREA waived.
+VERZENIO,abemaciclib,NDA208716,2017-09-28,Regular,0,1,0,1,2,0,2,3,0,3,3254-1..3 (2017-09-28),1 505(o) safety PMR (3254-1) + 2 506B clinical PMCs (3254-2/3); PREA waived.
+LYNPARZA,olaparib,NDA208558,2018-01-12,Regular,0,0,0,0,1,0,1,1,0,1,"3298-1 (NDA208558/S-001, 2018-01-12)",1 506B clinical PMC (3298-1); PREA waived.
+TALZENNA,talazoparib,NDA211651,2018-10-16,Regular,0,2,0,2,2,0,2,4,0,4,3476-1..4 (2018-10-16),2 505(o) safety PMRs (3476-1/2) + 2 506B clinical PMCs (3476-3/4); PREA waived.
+TECENTRIQ,atezolizumab,BLA761034,2019-03-08,Accelerated,1,0,0,1,1,0,1,2,0,2,"3524-1..2 (BLA761034/S-018, 2019-03-08)",1 AA Subpart E PMR (3524-1 IMpassion131) + 1 506B clinical PMC (3524-2); PREA waived.
+PIQRAY,alpelisib,NDA212526,2019-05-24,Regular,0,0,0,0,3,0,3,3,0,3,3573-1..3 (2019-05-24),3 506B clinical/CDx PMCs (3573-1..3); PREA waived.
+ENHERTU,fam-trastuzumab deruxtecan,BLA761139,2019-12-20,Accelerated,1,0,0,1,1,0,1,2,15,17,3762-1..17 (2019-12-20),1 AA Subpart E PMR (3762-1) + 1 506B clinical PMC (3762-2) + 15 non-506B CMC/assay PMCs (3762-3..17); PREA waived.
+TUKYSA,tucatinib,NDA213411,2020-04-17,Regular,0,0,0,0,0,0,0,0,0,0,"None (NDA213411, 2020-04-17)",Zero initial PMRs or PMCs issued at Regular Approval (PREA waived; yet acquired fatal hepatotoxicity Boxed Warning Oct 2026).
+TRODELVY,sacituzumab govitecan,BLA761115,2020-04-22,Accelerated,1,3,0,4,0,0,0,4,8,12,3504-1..12 (2020-04-22),1 AA Subpart E PMR (3504-1 ASCENT) + 3 505(o) safety/PK/QTc PMRs (3504-2..4) + 8 non-506B CMC/ADA PMCs (3504-5..12); PREA waived.
+KEYTRUDA,pembrolizumab,BLA125514,2020-11-13,Accelerated,1,0,0,1,0,0,0,1,0,1,"3956-1 (BLA125514/S-088, 2020-11-13)",1 AA Subpart E PMR (3956-1 KEYNOTE-355 final OS); PREA waived.
+MARGENZA,margetuximab,BLA761150,2020-12-16,Regular,0,0,0,0,3,0,3,3,7,10,3941-1..10 (2020-12-16),3 506B clinical/nAb PMCs (3941-1..3) + 7 non-506B CMC/potency PMCs (3941-4..10); PREA waived.
+ORSERDU,elacestrant,NDA217639,2023-01-27,Regular,0,1,0,1,1,0,1,2,0,2,4394-1..2 (2023-01-27),1 505(o) hepatic PK PMR (4394-1) + 1 506B diversity integrated analysis PMC (4394-2); PREA waived.
+TRUQAP,capivasertib,NDA218197,2023-11-16,Regular,0,2,2,4,2,0,2,6,0,6,4548-1..6 (2023-11-16),2 PREA 505B pediatric PMRs (4548-1/2) + 2 505(o) hepatic/DDI PMRs (4548-3/4) + 2 506B clinical/diversity PMCs (4548-5/6).
+ITOVEBI,inavolisib,NDA219249,2024-10-10,Regular,0,3,0,3,5,0,5,8,0,8,4718-1..8 (2024-10-10),3 505(o) dose-opt/renal/hepatic PMRs (4718-1..3) + 5 506B PK/INAVO120/diversity/CDx PMCs (4718-4..8); PREA waived.
+DATROWAY,datopotamab deruxtecan,BLA761394,2025-01-17,Regular,0,0,0,0,2,0,2,2,0,2,4776-1..2 (2025-01-17),2 506B clinical/diversity & ADA PMCs (4776-1/2); PREA waived.
+INLURIYO,imlunestrant,NDA218881,2025-09-25,Regular,0,0,0,0,1,0,1,1,0,1,4902-1 (2025-09-25),1 506B clinical OS PMC (4902-1 EMBER-3 ESR1m OS); PREA waived.

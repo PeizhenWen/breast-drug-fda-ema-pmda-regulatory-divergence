@@ -1,0 +1,82 @@
+{
+  "total_files": 15,
+  "code_files": 5,
+  "results_files": 10,
+  "files": [
+    {
+      "path": "code/01_download_full_data.py",
+      "bytes": 21958,
+      "sha256": "9f081e5ae23974841b0d6069a88c734e41a2d70124ec52b4a3d281229b9de6d2"
+    },
+    {
+      "path": "code/01b_refetch_ctgov_v2_paginated.py",
+      "bytes": 8653,
+      "sha256": "648b4a196e90256a5966cbb61330a9835b222a56a75ef17295619dc7a8ca2298"
+    },
+    {
+      "path": "code/02_analyze_b20.py",
+      "bytes": 105555,
+      "sha256": "a8ef72adb3914d6a7f4a8b5e7b5e4feaa8227068b664be53bd0e03e55f306576"
+    },
+    {
+      "path": "code/02b_r_b20_surv_cmprsk.R",
+      "bytes": 40462,
+      "sha256": "e9aad05abd0411de75d7b273ace5e5a5584be00e722e2fb8a02c7bda9a779eba"
+    },
+    {
+      "path": "code/04_make_figures.py",
+      "bytes": 48284,
+      "sha256": "5f2f1f7f8fdb895a4e40766fdf381c70976df1617cec1261313d702db109dc1a"
+    },
+    {
+      "path": "results/b20_biomarker_discordance_26nmes.csv",
+      "bytes": 5921,
+      "sha256": "b1785e30d8da39bad828ced9102173e9045d001a009cea44ee7e03749b8449d6"
+    },
+    {
+      "path": "results/b20_ctgov_postmarketing_studies.csv",
+      "bytes": 245089,
+      "sha256": "b4a43502d6d65f3d6a254af1ef37ef0842c97c455e0d402d210d37a37e97f509"
+    },
+    {
+      "path": "results/b20_dated_label_divergence_26nmes.csv",
+      "bytes": 13027,
+      "sha256": "4586f1391b8d4538b23f6c8e2855f4484fb4545a4094fec8835233cdfabcde22"
+    },
+    {
+      "path": "results/b20_fda_approval_letter_pmr_pmc_26nmes.csv",
+      "bytes": 5485,
+      "sha256": "5ee53ee3dc25cf72b2db03a20a2a9679ed7be6bf21d8d2c1d0e13dce407e595b"
+    },
+    {
+      "path": "results/b20_master_26nmes.csv",
+      "bytes": 8452,
+      "sha256": "6e4a66ec03d148a757ef903bc947f8dd3c13d59e9e5d17370d7b0522af5e1be9"
+    },
+    {
+      "path": "results/b20_multiverse_16_specs.csv",
+      "bytes": 2285,
+      "sha256": "0637bb1bbeb8124b398b2b85b3283f8446b24e7ff42bd7900793eec3579ac823"
+    },
+    {
+      "path": "results/b20_pmda_precautions_revisions.csv",
+      "bytes": 4516,
+      "sha256": "59e736fce2c831be486427e86b4cf287be726838e010a854f5bdaaaed9864b69"
+    },
+    {
+      "path": "results/ema_smpc_24_parsed.json",
+      "bytes": 107962,
+      "sha256": "3f5a8f3e35aae9f9ed4c9f9ffc39f91b5945246d024e624cd7f2dfca17b004cb"
+    },
+    {
+      "path": "results/master_results.json",
+      "bytes": 194434,
+      "sha256": "b4fd45b5a8402f20119d1908c9ae706fc6104e53fa282e08e15dfdde860b695e"
+    },
+    {
+      "path": "results/r_b20_exact_stats.json",
+      "bytes": 65859,
+      "sha256": "f0c4964046b8b6b554328889e1e569255a51bbc0012e6233c178b62066b80622"
+    }
+  ]
+}

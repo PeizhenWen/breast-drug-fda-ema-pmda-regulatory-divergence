@@ -1,0 +1,17 @@
+spec_id,domain,specification,n,estimate,unit,ci_or_iqr,p_value,concordant
+M01,Signed Approval Lag,"EMA vs FDA (Full Cohort, Breast-Specific Dates)",24,289.5,days (HL),95% CI 209 to 378 (med 275),1e-05,True
+M02,Signed Approval Lag,"EMA vs FDA (Regular-Approvals-Only, n=18 auth)",18,269,days (HL),95% CI 194 to 360 (med 268),1e-05,True
+M03,Signed Approval Lag,"EMA vs FDA (Breast-First-Indication-Only, n=19 auth)",19,320.75,days (HL),95% CI 240 to 424 (med 281),0.0,True
+M04,Signed Approval Lag,"EMA vs FDA (Initial NME Approval Dates, n=24 auth)",24,302.75,days (HL),95% CI 231 to 386 (med 290),0.0,True
+M05,Signed Approval Lag,EMA vs FDA Era Shift (2016-2025 vs 2005-2015),24 (16 vs 8),13.27,days shift,Med 290.5 vs 267.5 d,0.9756,True
+M06,Signed Approval Lag,"PMDA vs FDA (Full Cohort, Breast-Specific Dates)",19,585,days (HL),95% CI 236 to 1097 (med 358),1e-05,True
+M07,Signed Approval Lag,"PMDA vs FDA (Regular-Approvals-Only, n=13 auth)",13,464.5,days (HL),95% CI 170 to 1152 (med 358),0.00049,True
+M08,Signed Approval Lag,"PMDA vs FDA (Breast-First-Indication-Only, n=14 auth)",14,771,days (HL),95% CI 184 to 1190 (med 372),0.00024,True
+M09,Signed Approval Lag,"PMDA vs FDA (Initial NME Approval Dates, n=19 auth)",19,687,days (HL),95% CI 367 to 1127 (med 611),1e-05,True
+M10,Signed Approval Lag,PMDA vs FDA Era Shift (2016-2025 vs 2005-2015),19 (11 vs 8),-248.56,days shift,Med 196.0 vs 688.0 d,0.2006,True
+M11,Safety Labeling,"FDA Labeling Supplement Cox PH (Priority vs Standard, Full N=26)",26,1.58,aHR,95% CI 0.53-4.70,0.413,True
+M12,Negative Control,"FDA CMC Negative-Control Cox PH (Priority vs Standard, Full N=26)",26,2.07,aHR,95% CI 0.25-17.45,0.5023,True
+M13,Strict-Date Competing Risk,Fine-Gray Completion sHR: Clinical Pharm PK (Primary Strict-Date N=578),578,3.15,sHR,95% CI 1.70-5.85,0.00027,True
+M14,Strict-Date Competing Risk,Fine-Gray Completion sHR: Clinical Pharm PK (Excl. Not-Yet-Recruiting N=563),563,3.15,sHR,95% CI 1.70-5.84,0.00027,True
+M15,Strict-Date Competing Risk,Fine-Gray Completion sHR: Clinical Pharm PK (Regular-Approvals-Only n=381),381,3.41,sHR,95% CI 1.47-7.89,0.0042,True
+M16,Strict-Date Competing Risk,Fine-Gray Completion sHR: Clinical Pharm PK (Originator-Sponsor-Only n=219),219,3.41,sHR,95% CI 1.71-6.79,0.00049,True
