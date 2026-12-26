@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Article 41 (B20) — Final R 4.5.3 Statistical Verification Engine
-# Enforces all final frozen methodological standards & final methodological standards:
+# Article 41 (B20) — v3.2 Final (Post-Lock-4 Arbitration) R 4.5.3 Statistical Verification Engine
+# Enforces all v3.2 frozen methodological standards & Route C Lock-4 arbitration upgrades:
 #   1. ZERO pmax(+0.5d) truncation of negative approval lags; exact Walsh/Wilcoxon Hodges-Lehmann
 #      estimates when tie-free; agency-specific administrative censoring cutoffs:
 #      EMA = 2026-12-13, PMDA = 2026-02-19 (exact termination of PMDA English Approved New Drugs PDF).
@@ -518,6 +518,33 @@ cox_pmr_comp_clust <- coxph(Surv(strict_followup_years, strict_cr_status == 1) ~
 cox_pmr_term <- coxph(Surv(strict_followup_years, strict_cr_status == 2) ~ cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp, data = pmr_prim)
 cox_pmr_term_clust <- coxph(Surv(strict_followup_years, strict_cr_status == 2) ~ cat_confirmatory + cat_safety + cat_pk + is_accel + is_modern_study + is_originator_sp, data = pmr_prim, cluster = brand)
 
+# Direct Fine-Gray contrasts with Confirmatory Phase III as reference & Fine-Gray proportionality check (cov2 * log(t+0.1))
+X_pmr_mat <- as.matrix(pmr_prim[, cov_cols_comp])
+X_ref_ph3 <- cbind(
+  cat_ph12   = ifelse(pmr_prim$study_category == "Phase1_2_Signal_Expansion", 1, 0),
+  cat_safety = pmr_prim$cat_safety,
+  cat_pk     = pmr_prim$cat_pk,
+  cat_asian  = pmr_prim$cat_asian,
+  is_accel   = pmr_prim$is_accel,
+  is_modern_study = pmr_prim$is_modern_study,
+  is_originator_sp = pmr_prim$is_originator_sp
+)
+crr_comp_ref_ph3 <- crr(ftime = pmr_prim$strict_followup_years, fstatus = pmr_prim$strict_cr_status,
+                        cov1 = X_ref_ph3, failcode = 1, cencode = 0)
+
+fg_ph_logt <- list()
+for (col_nm in colnames(X_pmr_mat)) {
+  fg_tv <- crr(ftime = pmr_prim$strict_followup_years, fstatus = pmr_prim$strict_cr_status,
+               cov1 = X_pmr_mat, cov2 = X_pmr_mat[, col_nm, drop = FALSE],
+               tf = function(t) log(t + 0.1), failcode = 1, cencode = 0)
+  stv <- summary(fg_tv)$coef
+  rn <- tail(rownames(stv), 1)
+  fg_ph_logt[[col_nm]] <- list(
+    coef = safe_num(stv[rn, "coef"]),
+    p = safe_num(stv[rn, "p-value"])
+  )
+}
+
 # ==============================================================================
 # 6. CLINICALTRIALS.GOV RESULTS POSTING TRANSPARENCY (EVENTUAL + TIMELY <=365d!)
 #    WITH DRUG-CLUSTERED ROBUST SEs (sandwich::vcovCL) & STRICT-CD 365d SENSITIVITY
@@ -555,6 +582,45 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
                   data = sub_df, family = binomial())
   glm_ph24 <- glm(has_results ~ cat_confirmatory + cat_safety + cat_asian + is_accel + is_modern_study + is_originator_sp,
                   data = el_ph24, family = binomial())
+
+  # Follow-up-adjusted & fixed common-horizon (730 d, 1095 d) Phase 2-4 sponsor sensitivities
+  censor_dt <- as.Date("2026-12-13")
+  ref_dt_24 <- ifelse(el_ph24$primary_completion_date != "", el_ph24$primary_completion_date, el_ph24$completion_date)
+  el_ph24$fu_post_pcd_yr <- as.numeric(censor_dt - as.Date(ref_dt_24)) / 365.25
+  el_ph24$lag_num <- suppressWarnings(as.numeric(el_ph24[[lag_col]]))
+  mw_fu_24 <- wilcox.test(fu_post_pcd_yr ~ is_originator_sp, data = el_ph24)
+  glm_ph24_fu <- glm(has_results ~ cat_confirmatory + cat_safety + cat_asian + is_accel + is_modern_study + is_originator_sp + fu_post_pcd_yr,
+                     data = el_ph24, family = binomial())
+  horizons_out <- list()
+  for (H in c(730, 1095)) {
+    subH <- el_ph24[el_ph24$fu_post_pcd_yr * 365.25 >= H, ]
+    subH$posted_H <- ifelse(subH$has_results == 1 & !is.na(subH$lag_num) & subH$lag_num <= H, 1, 0)
+    oH <- subH[subH$is_originator_sp == 1, ]; eH <- subH[subH$is_originator_sp == 0, ]
+    ftH <- fisher.test(matrix(c(sum(oH$posted_H), nrow(oH) - sum(oH$posted_H), sum(eH$posted_H), nrow(eH) - sum(eH$posted_H)), nrow = 2, byrow = TRUE))
+    horizons_out[[paste0("d", H)]] <- list(
+      n = as.integer(nrow(subH)),
+      orig_n = as.integer(nrow(oH)), orig_posted = as.integer(sum(oH$posted_H)), orig_pct = round(100 * mean(oH$posted_H), 1),
+      ext_n = as.integer(nrow(eH)), ext_posted = as.integer(sum(eH$posted_H)), ext_pct = round(100 * mean(eH$posted_H), 1),
+      fisher_p = safe_num(ftH$p.value)
+    )
+  }
+
+  # Domain-level eventual + timely <=365d breakdown (reconciling cleanly to all 20 timely trials)
+  by_cat_post <- list()
+  for (cat_nm in sort(unique(sub_df$study_category))) {
+    sc <- sub_df[sub_df$study_category == cat_nm, ]
+    sc_p1 <- sc[sc$phase_tier == "Phase1_FDAAA_Exempt", ]
+    sc_p24 <- sc[sc$phase_tier == "Phase2_4_FDAAA_Covered", ]
+    by_cat_post[[cat_nm]] <- list(
+      eligible = as.integer(nrow(sc)),
+      ever_posted = as.integer(sum(sc$has_results)),
+      ever_pct = round(100 * mean(sc$has_results), 1),
+      timely_le365 = as.integer(sum(sc$posted_le_365)),
+      timely_pct = round(100 * mean(sc$posted_le_365), 1),
+      ph1_n = as.integer(nrow(sc_p1)), ph1_ever = as.integer(sum(sc_p1$has_results)), ph1_timely = as.integer(sum(sc_p1$posted_le_365)),
+      ph24_n = as.integer(nrow(sc_p24)), ph24_ever = as.integer(sum(sc_p24$has_results)), ph24_timely = as.integer(sum(sc_p24$posted_le_365))
+    )
+  }
 
   extract_glm <- function(g, dat) {
     sm <- summary(g)
@@ -594,7 +660,7 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
     phase1_exempt = list(n = as.integer(nrow(el_ph1)), posted = as.integer(sum(el_ph1$has_results)), pct = round(100 * mean(el_ph1$has_results), 1), timely_le365 = as.integer(sum(el_ph1$posted_le_365)), timely_pct = round(100 * mean(el_ph1$posted_le_365), 1)),
     phase2_4_covered = list(n = as.integer(nrow(el_ph24)), posted = as.integer(sum(el_ph24$has_results)), pct = round(100 * mean(el_ph24$has_results), 1), timely_le365 = as.integer(sum(el_ph24$posted_le_365)), timely_pct = round(100 * mean(el_ph24$posted_le_365), 1)),
     fisher_ph1_vs_ph24 = list(or = safe_num(ft_ph1_vs_ph24$estimate), ci_lo = safe_num(ft_ph1_vs_ph24$conf.int[1]), ci_hi = safe_num(ft_ph1_vs_ph24$conf.int[2]), p = safe_num(ft_ph1_vs_ph24$p.value)),
-    us_phase1_exempt = list(n = as.integer(nrow(us_ph1)), posted = as.integer(sum(us_ph1$has_results)), pct = round(100 * mean(us_ph1$has_results), 1)),
+    us_phase1_exempt = list(n = as.integer(nrow(us_ph1)), posted = as.integer(sum(us_ph1$has_results)), pct = round(100 * mean(us_ph1$has_results), 1), timely_le365 = as.integer(sum(us_ph1$posted_le_365)), timely_pct = round(100 * mean(us_ph1$posted_le_365), 1)),
     us_phase2_4_acts = list(n = as.integer(nrow(us_ph24)), posted = as.integer(sum(us_ph24$has_results)), pct = round(100 * mean(us_ph24$has_results), 1), timely_le365 = as.integer(sum(us_ph24$posted_le_365)), timely_pct = round(100 * mean(us_ph24$posted_le_365), 1)),
     fisher_us_ph1_vs_24 = list(or = safe_num(ft_us_ph1_vs_24$estimate), p = safe_num(ft_us_ph1_vs_24$p.value)),
     ph24_originator = list(n = as.integer(nrow(orig24)), posted = as.integer(sum(orig24$has_results)), pct = round(100 * mean(orig24$has_results), 1), timely_le365 = as.integer(sum(orig24$posted_le_365)), timely_pct = round(100 * mean(orig24$posted_le_365), 1)),
@@ -606,7 +672,15 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
     fisher_us_acts_orig_vs_ext = list(or = safe_num(ft_orig_us24$estimate), p = safe_num(ft_orig_us24$p.value)),
     fisher_us_acts_orig_vs_ext_timely = list(or = safe_num(ft_orig_us24_timely$estimate), p = safe_num(ft_orig_us24_timely$p.value)),
     logistic_all_adj_phase1 = extract_glm(glm_all, sub_df),
-    logistic_ph24_covered = extract_glm(glm_ph24, el_ph24)
+    logistic_ph24_covered = extract_glm(glm_ph24, el_ph24),
+    by_category_posting = by_cat_post,
+    ph24_sponsor_common_horizon = list(
+      median_fu_orig_yr = round(median(el_ph24$fu_post_pcd_yr[el_ph24$is_originator_sp == 1]), 2),
+      median_fu_ext_yr = round(median(el_ph24$fu_post_pcd_yr[el_ph24$is_originator_sp == 0]), 2),
+      mw_fu_p = safe_num(mw_fu_24$p.value),
+      logistic_ph24_fu_adjusted = extract_glm(glm_ph24_fu, el_ph24),
+      fixed_horizons = horizons_out
+    )
   )
 }
 
@@ -616,7 +690,7 @@ cfr42_true_cd_clock <- run_cfr42(pmr_prim[pmr_prim$eligible_results_posting_stri
 
 out <- list(
   r_version = R.version.string,
-  version_tag = "final_verified",
+  version_tag = "v3.3_esmo_open_r2_repaired",
   signed_paired_lags = list(
     ema_vs_fda_bc = ema_vs_fda,
     pmda_vs_fda_bc = pmda_vs_fda,
@@ -674,6 +748,8 @@ out <- list(
     gray_test_by_pathway_comp_p = safe_num(ci_by_path$Tests["1", "pv"]),
     gray_test_by_pathway_term_p = safe_num(ci_by_path$Tests["2", "pv"]),
     fine_gray_completed = extract_crr(crr_comp),
+    fine_gray_completed_ref_ph3 = extract_crr(crr_comp_ref_ph3),
+    fine_gray_proportionality_logt = fg_ph_logt,
     fine_gray_terminated = extract_crr(crr_term),
     fine_gray_terminated_excl_bridging = extract_crr(crr_term_no_asian),
     fine_gray_completed_regular_only = extract_crr(crr_comp_reg),
@@ -703,7 +779,7 @@ writeLines(toJSON(out, auto_unbox = TRUE, pretty = TRUE, digits = 6, null = "nul
 if (!dir.exists(ver_dir)) dir.create(ver_dir, recursive = TRUE)
 capture.output(sessionInfo(), file = file.path(ver_dir, "r_session_info.txt"))
 cat(sprintf(
-  "R final R2 OK: EMA HL=%+.2fd (exact=%s, p=%.6f), PMDA HL=%+.2fd (exact=%s, p=%.6f), Disjoint53=%+.2fpp (p=%.4f), B1_active=%d:%d (p=%.5f), StrictN=%d (5yr Comp=%.2f%%), 42CFR_PCD=%d/%d (timely<=365d=%d/%d), CD_denom_PCD=%d/%d, True_CD=%d/%d\n",
+  "R v3.3 R2 OK: EMA HL=%+.2fd (exact=%s, p=%.6f), PMDA HL=%+.2fd (exact=%s, p=%.6f), Disjoint53=%+.2fpp (p=%.4f), B1_active=%d:%d (p=%.5f), StrictN=%d (5yr Comp=%.2f%%), 42CFR_PCD=%d/%d (timely<=365d=%d/%d), CD_denom_PCD=%d/%d, True_CD=%d/%d\n",
   ema_vs_fda$hl_median_days, ema_vs_fda$wilcoxon_exact_used, ema_vs_fda$wilcoxon_p,
   pmda_vs_fda$hl_median_days, pmda_vs_fda$wilcoxon_exact_used, pmda_vs_fda$wilcoxon_p,
   spl_cluster_bootstrap$disjoint_non_cohort_substance_clusters$diff_vs_orig_pp,

@@ -1,6 +1,7 @@
 {
   "study_id": "Article_41_B20_v33_ESMO_Open",
-  "version": "final",
+  "version": "v3.3",
+  "target_journal": "ESMO Open",
   "title": "Regulatory divergence in breast cancer drug approvals, prescribing eligibility, safety labeling, and postmarketing studies across the FDA, EMA, and PMDA",
   "censor_date": "2026-12-13",
   "pmda_censor_date": "2026-02-19",
@@ -677,6 +678,11 @@
     "pct_any_true_dated_of_ever_24": 91.7,
     "pct_any_true_dated_of_all_26": 84.6,
     "n_concordant_active_22": 2,
+    "n_actively_coauthorized_tri_agency": 17,
+    "n_concordant_tri_agency_17": 2,
+    "pct_concordant_tri_agency_17": 11.8,
+    "n_concordant_fda_ema_active_22": 3,
+    "pct_concordant_fda_ema_active_22": 13.6,
     "concordant_brands": [
       "PERJETA",
       "KADCYLA"
@@ -792,6 +798,7 @@
     "fda_n_drugs_with_cmc_suppl": 10,
     "fda_total_efficacy_supplements": 273,
     "dailymed_total_spl_versions": 579,
+    "dailymed_ema24_coauth_spl_versions": 561,
     "dailymed_versions_per_drug": {
       "n": 26,
       "median": 16.0,
@@ -1079,51 +1086,65 @@
     "transpacific_leadership_cases": [
       {
         "drug": "Abemaciclib (Verzenio)",
-        "toxicity": "Interstitial lung disease (ILD) / pneumonitis",
+        "toxicity": "Interstitial lung disease (ILD) / pneumonitis (exploratory index-dated comparison)",
         "pmda_date": "2019-05-17",
+        "pmda_id": "FY2019 Revisions of PRECAUTIONS; PMDSI No. 364",
         "fda_date": "2019-09-09",
+        "fda_id": "NDA208716 SUPPL-3 (Labeling AP); Safety Comm 2019-09-13",
         "fda_comm_date": "2019-09-13",
         "uk_mhra_date": "2021-06-17",
+        "uk_mhra_id": "MHRA DSU Jun 2021 (CDK4/6i ILD/pneumonitis)",
         "pmda_lead_vs_fda_days": 115,
         "pmda_lead_vs_fda_comm_days": 119,
         "pmda_lead_vs_mhra_days": 762,
-        "source_anchor": "PMDA FY2019 Revisions of PRECAUTIONS (May 17, 2019; PMDSI No. 364) vs FDA Drugs@FDA Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021)."
+        "source_anchor": "PMDA FY2019 Revisions of PRECAUTIONS (May 17, 2019; PMDSI No. 364) vs FDA Drugs@FDA NDA208716 SUPPL-3 Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021)."
       },
       {
         "drug": "Palbociclib (Ibrance)",
-        "toxicity": "Interstitial lung disease (ILD) / pneumonitis",
+        "toxicity": "Interstitial lung disease / class precaution (two 2019 PMDA notices; exploratory)",
         "pmda_date": "2019-02-12",
+        "pmda_alt_date": "2019-07-09",
+        "pmda_id": "FY2018 (2019-02-12, -209 d) & FY2019 (2019-07-09, PMDSI No. 365, -62 d)",
         "fda_date": "2019-09-09",
+        "fda_id": "NDA207103 SUPPL-12 (Labeling AP; also SUPPL-10 2019-02-19)",
         "fda_comm_date": "2019-09-13",
         "uk_mhra_date": "2021-06-17",
+        "uk_mhra_id": "MHRA DSU Jun 2021 (CDK4/6i ILD/pneumonitis)",
         "pmda_lead_vs_fda_days": 209,
+        "pmda_alt_lead_vs_fda_days": 62,
         "pmda_lead_vs_fda_comm_days": 213,
         "pmda_lead_vs_mhra_days": 856,
-        "source_anchor": "PMDA FY2018 (Feb 12, 2019) & FY2019 (Jul 9, 2019) Revisions of PRECAUTIONS vs FDA Drugs@FDA Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021)."
+        "source_anchor": "PMDA FY2018 (Feb 12, 2019, -209 d) & FY2019 (Jul 9, 2019, PMDSI No. 365, -62 d) Revisions of PRECAUTIONS vs FDA NDA207103 SUPPL-12 Labeling AP (Sep 9, 2019) vs UK MHRA DSU (Jun 17, 2021); Japanese PDF full texts not parsed in English index."
       },
       {
         "drug": "Tucatinib (Tukysa)",
-        "toxicity": "Severe and fatal hepatotoxicity",
+        "toxicity": "Severe/fatal hepatotoxicity (exploratory index-dated SPL comparison)",
         "pmda_date": "2026-08-28",
+        "pmda_id": "FY2026 Revision of PRECAUTIONS (2026-08-28)",
         "fda_date": "2026-10-14",
+        "fda_id": "openFDA TUKYSA Boxed Warning SPL effective_time 2026-10-14",
         "fda_comm_date": "2026-10-14",
         "uk_mhra_date": null,
+        "uk_mhra_id": "None archived",
         "pmda_lead_vs_fda_days": 47,
         "pmda_lead_vs_fda_comm_days": 47,
         "pmda_lead_vs_mhra_days": null,
-        "source_anchor": "PMDA FY2026 Revision of PRECAUTIONS (Aug 28, 2026; 6 mo post-Japan launch) vs archived openFDA TUKYSA Boxed Warning SPL effective_time Oct 14, 2026."
+        "source_anchor": "PMDA FY2026 Revision of PRECAUTIONS (Aug 28, 2026; 6 mo post-Japan launch) vs archived openFDA TUKYSA Boxed Warning SPL effective_time Oct 14, 2026 (exploratory index-dated comparison)."
       },
       {
         "drug": "Atezolizumab (Tecentriq)",
-        "toxicity": "Severe cutaneous adverse reactions (SCARs) / immune-mediated toxicity",
+        "toxicity": "Severe cutaneous adverse reactions (SCARs) / immune-mediated toxicity (exploratory)",
         "pmda_date": "2019-12-03",
+        "pmda_id": "FY2019 Revision of PRECAUTIONS; PMDSI No. 369",
         "fda_date": "2020-11-10",
+        "fda_id": "BLA761034 SUPPL-20 (Labeling AP)",
         "fda_comm_date": "2020-11-10",
         "uk_mhra_date": "2021-06-17",
+        "uk_mhra_id": "MHRA DSU Jun 2021 (atezolizumab SCARs)",
         "pmda_lead_vs_fda_days": 343,
         "pmda_lead_vs_fda_comm_days": 343,
         "pmda_lead_vs_mhra_days": 562,
-        "source_anchor": "PMDA FY2019 Revision of PRECAUTIONS (Dec 3, 2019; PMDSI No. 369) vs archived FDA Drugs@FDA Labeling AP (Nov 10, 2020) vs UK MHRA DSU (Jun 17, 2021)."
+        "source_anchor": "PMDA FY2019 Revision of PRECAUTIONS (Dec 3, 2019; PMDSI No. 369) vs archived FDA Drugs@FDA BLA761034 SUPPL-20 Labeling AP (Nov 10, 2020) vs UK MHRA DSU (Jun 17, 2021)."
       }
     ]
   },
@@ -2267,6 +2288,91 @@
           }
         }
       },
+      "fine_gray_completed_ref_ph3": {
+        "n": 578,
+        "loglik": -1114.733417,
+        "terms": {
+          "cat_ph12": {
+            "shr": 1.376086,
+            "ci_lo": 1.028641,
+            "ci_hi": 1.840888,
+            "p": 0.032,
+            "z": 2.150153
+          },
+          "cat_safety": {
+            "shr": 4.184797,
+            "ci_lo": 2.213969,
+            "ci_hi": 7.910015,
+            "p": 1e-05,
+            "z": 4.406679
+          },
+          "cat_pk": {
+            "shr": 4.337426,
+            "ci_lo": 2.288579,
+            "ci_hi": 8.220501,
+            "p": 6.9e-06,
+            "z": 4.498035
+          },
+          "cat_asian": {
+            "shr": 1.76998,
+            "ci_lo": 0.938519,
+            "ci_hi": 3.338057,
+            "p": 0.078,
+            "z": 1.763936
+          },
+          "is_accel": {
+            "shr": 0.72694,
+            "ci_lo": 0.524454,
+            "ci_hi": 1.007604,
+            "p": 0.056,
+            "z": -1.914491
+          },
+          "is_modern_study": {
+            "shr": 0.548735,
+            "ci_lo": 0.410108,
+            "ci_hi": 0.734221,
+            "p": 5.4e-05,
+            "z": -4.039405
+          },
+          "is_originator_sp": {
+            "shr": 1.200044,
+            "ci_lo": 0.911404,
+            "ci_hi": 1.580095,
+            "p": 0.19,
+            "z": 1.299092
+          }
+        }
+      },
+      "fine_gray_proportionality_logt": {
+        "cat_confirmatory": {
+          "coef": 1.531673,
+          "p": 1e-07
+        },
+        "cat_safety": {
+          "coef": -0.145808,
+          "p": 0.72
+        },
+        "cat_pk": {
+          "coef": -1.242963,
+          "p": 0.0016
+        },
+        "cat_asian": {
+          "coef": 0.05297,
+          "p": 0.9
+        },
+        "is_accel": {
+          "coef": -0.000623,
+          "p": 1
+        },
+        "is_modern_study": {
+          "coef": -0.48613,
+          "p": 0.069
+        },
+        "is_originator_sp": {
+          "coef": -0.079069,
+          "p": 0.71
+        }
+      },
       "fine_gray_terminated": {
         "n": 578,
         "loglik": -432.069243,
@@ -2918,7 +3024,9 @@
         "us_phase1_exempt": {
           "n": 49,
           "posted": 9,
-          "pct": 18.4
+          "pct": 18.4,
+          "timely_le365": 0,
+          "timely_pct": 0
         },
         "us_phase2_4_acts": {
           "n": 89,
@@ -3106,6 +3214,165 @@
             "cluster_ci_hi": 15.467855,
             "cluster_p": 0.003957
           }
+        },
+        "by_category_posting": {
+          "Clinical_Pharm_PK": {
+            "eligible": 17,
+            "ever_posted": 5,
+            "ever_pct": 29.4,
+            "timely_le365": 1,
+            "timely_pct": 5.9,
+            "ph1_n": 15,
+            "ph1_ever": 3,
+            "ph1_timely": 1,
+            "ph24_n": 2,
+            "ph24_ever": 2,
+            "ph24_timely": 0
+          },
+          "Confirmatory_Phase3": {
+            "eligible": 49,
+            "ever_posted": 43,
+            "ever_pct": 87.8,
+            "timely_le365": 7,
+            "timely_pct": 14.3,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 49,
+            "ph24_ever": 43,
+            "ph24_timely": 7
+          },
+          "EastAsian_Bridging": {
+            "eligible": 12,
+            "ever_posted": 7,
+            "ever_pct": 58.3,
+            "timely_le365": 2,
+            "timely_pct": 16.7,
+            "ph1_n": 4,
+            "ph1_ever": 2,
+            "ph1_timely": 0,
+            "ph24_n": 7,
+            "ph24_ever": 4,
+            "ph24_timely": 2
+          },
+          "Phase1_2_Signal_Expansion": {
+            "eligible": 119,
+            "ever_posted": 67,
+            "ever_pct": 56.3,
+            "timely_le365": 9,
+            "timely_pct": 7.6,
+            "ph1_n": 43,
+            "ph1_ever": 8,
+            "ph1_timely": 0,
+            "ph24_n": 76,
+            "ph24_ever": 59,
+            "ph24_timely": 9
+          },
+          "Phase4_Safety_PV": {
+            "eligible": 11,
+            "ever_posted": 9,
+            "ever_pct": 81.8,
+            "timely_le365": 1,
+            "timely_pct": 9.1,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 11,
+            "ph24_ever": 9,
+            "ph24_timely": 1
+          }
+        },
+        "ph24_sponsor_common_horizon": {
+          "median_fu_orig_yr": 9,
+          "median_fu_ext_yr": 6.41,
+          "mw_fu_p": 0.010564,
+          "logistic_ph24_fu_adjusted": {
+            "cat_confirmatory": {
+              "or": 1.910875,
+              "ci_lo": 0.639865,
+              "ci_hi": 5.70658,
+              "p": 0.246016,
+              "cluster_ci_lo": 0.849535,
+              "cluster_ci_hi": 4.298163,
+              "cluster_p": 0.117419
+            },
+            "cat_safety": {
+              "or": 0.601998,
+              "ci_lo": 0.099971,
+              "ci_hi": 3.625054,
+              "p": 0.57956,
+              "cluster_ci_lo": 0.124267,
+              "cluster_ci_hi": 2.916314,
+              "cluster_p": 0.528423
+            },
+            "cat_asian": {
+              "or": 0.240339,
+              "ci_lo": 0.036063,
+              "ci_hi": 1.601734,
+              "p": 0.1407,
+              "cluster_ci_lo": 0.067117,
+              "cluster_ci_hi": 0.860626,
+              "cluster_p": 0.028482
+            },
+            "is_accel": {
+              "or": 0.57724,
+              "ci_lo": 0.203432,
+              "ci_hi": 1.637919,
+              "p": 0.301759,
+              "cluster_ci_lo": 0.121883,
+              "cluster_ci_hi": 2.733826,
+              "cluster_p": 0.488616
+            },
+            "is_modern_study": {
+              "or": 1.5635,
+              "ci_lo": 0.387019,
+              "ci_hi": 6.316305,
+              "p": 0.530406,
+              "cluster_ci_lo": 0.23183,
+              "cluster_ci_hi": 10.544527,
+              "cluster_p": 0.646281
+            },
+            "is_originator_sp": {
+              "or": 4.677004,
+              "ci_lo": 1.659174,
+              "ci_hi": 13.183888,
+              "p": 0.003528,
+              "cluster_ci_lo": 1.695275,
+              "cluster_ci_hi": 12.903138,
+              "cluster_p": 0.002888
+            },
+            "fu_post_pcd_yr": {
+              "or": 1.138275,
+              "ci_lo": 0.97352,
+              "ci_hi": 1.330913,
+              "p": 0.104472,
+              "cluster_ci_lo": 1.027341,
+              "cluster_ci_hi": 1.261188,
+              "cluster_p": 0.013303
+            }
+          },
+          "fixed_horizons": {
+            "d730": {
+              "n": 139,
+              "orig_n": 79,
+              "orig_posted": 54,
+              "orig_pct": 68.4,
+              "ext_n": 60,
+              "ext_posted": 28,
+              "ext_pct": 46.7,
+              "fisher_p": 0.014526
+            },
+            "d1095": {
+              "n": 128,
+              "orig_n": 75,
+              "orig_posted": 57,
+              "orig_pct": 76,
+              "ext_n": 53,
+              "ext_posted": 31,
+              "ext_pct": 58.5,
+              "fisher_p": 0.052217
+            }
+          }
         }
       },
       "cfr42_transparency_cd_denom_pcd_clock": {
@@ -3142,7 +3409,9 @@
         "us_phase1_exempt": {
           "n": 49,
           "posted": 9,
-          "pct": 18.4
+          "pct": 18.4,
+          "timely_le365": 0,
+          "timely_pct": 0
         },
         "us_phase2_4_acts": {
           "n": 82,
@@ -3330,6 +3599,165 @@
             "cluster_ci_hi": 18.030094,
             "cluster_p": 0.002193
           }
+        },
+        "by_category_posting": {
+          "Clinical_Pharm_PK": {
+            "eligible": 17,
+            "ever_posted": 5,
+            "ever_pct": 29.4,
+            "timely_le365": 1,
+            "timely_pct": 5.9,
+            "ph1_n": 15,
+            "ph1_ever": 3,
+            "ph1_timely": 1,
+            "ph24_n": 2,
+            "ph24_ever": 2,
+            "ph24_timely": 0
+          },
+          "Confirmatory_Phase3": {
+            "eligible": 44,
+            "ever_posted": 38,
+            "ever_pct": 86.4,
+            "timely_le365": 5,
+            "timely_pct": 11.4,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 44,
+            "ph24_ever": 38,
+            "ph24_timely": 5
+          },
+          "EastAsian_Bridging": {
+            "eligible": 11,
+            "ever_posted": 7,
+            "ever_pct": 63.6,
+            "timely_le365": 2,
+            "timely_pct": 18.2,
+            "ph1_n": 4,
+            "ph1_ever": 2,
+            "ph1_timely": 0,
+            "ph24_n": 6,
+            "ph24_ever": 4,
+            "ph24_timely": 2
+          },
+          "Phase1_2_Signal_Expansion": {
+            "eligible": 116,
+            "ever_posted": 65,
+            "ever_pct": 56,
+            "timely_le365": 9,
+            "timely_pct": 7.8,
+            "ph1_n": 43,
+            "ph1_ever": 8,
+            "ph1_timely": 0,
+            "ph24_n": 73,
+            "ph24_ever": 57,
+            "ph24_timely": 9
+          },
+          "Phase4_Safety_PV": {
+            "eligible": 11,
+            "ever_posted": 9,
+            "ever_pct": 81.8,
+            "timely_le365": 1,
+            "timely_pct": 9.1,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 11,
+            "ph24_ever": 9,
+            "ph24_timely": 1
+          }
+        },
+        "ph24_sponsor_common_horizon": {
+          "median_fu_orig_yr": 9.07,
+          "median_fu_ext_yr": 6.54,
+          "mw_fu_p": 0.016952,
+          "logistic_ph24_fu_adjusted": {
+            "cat_confirmatory": {
+              "or": 1.649861,
+              "ci_lo": 0.54265,
+              "ci_hi": 5.016204,
+              "p": 0.377501,
+              "cluster_ci_lo": 0.66673,
+              "cluster_ci_hi": 4.082676,
+              "cluster_p": 0.278773
+            },
+            "cat_safety": {
+              "or": 0.589263,
+              "ci_lo": 0.096919,
+              "ci_hi": 3.582705,
+              "p": 0.565773,
+              "cluster_ci_lo": 0.119232,
+              "cluster_ci_hi": 2.912225,
+              "cluster_p": 0.516493
+            },
+            "cat_asian": {
+              "or": 0.420208,
+              "ci_lo": 0.049659,
+              "ci_hi": 3.555734,
+              "p": 0.426198,
+              "cluster_ci_lo": 0.137693,
+              "cluster_ci_hi": 1.282382,
+              "cluster_p": 0.127747
+            },
+            "is_accel": {
+              "or": 0.677277,
+              "ci_lo": 0.227325,
+              "ci_hi": 2.017833,
+              "p": 0.484179,
+              "cluster_ci_lo": 0.12411,
+              "cluster_ci_hi": 3.695937,
+              "cluster_p": 0.652651
+            },
+            "is_modern_study": {
+              "or": 1.366577,
+              "ci_lo": 0.336192,
+              "ci_hi": 5.55496,
+              "p": 0.662487,
+              "cluster_ci_lo": 0.180348,
+              "cluster_ci_hi": 10.355176,
+              "cluster_p": 0.762459
+            },
+            "is_originator_sp": {
+              "or": 5.349903,
+              "ci_lo": 1.873984,
+              "ci_hi": 15.273058,
+              "p": 0.001728,
+              "cluster_ci_lo": 1.92278,
+              "cluster_ci_hi": 14.885463,
+              "cluster_p": 0.001317
+            },
+            "fu_post_pcd_yr": {
+              "or": 1.123104,
+              "ci_lo": 0.959359,
+              "ci_hi": 1.314797,
+              "p": 0.148758,
+              "cluster_ci_lo": 1.00049,
+              "cluster_ci_hi": 1.260745,
+              "cluster_p": 0.049037
+            }
+          },
+          "fixed_horizons": {
+            "d730": {
+              "n": 131,
+              "orig_n": 77,
+              "orig_posted": 53,
+              "orig_pct": 68.8,
+              "ext_n": 54,
+              "ext_posted": 24,
+              "ext_pct": 44.4,
+              "fisher_p": 0.006847
+            },
+            "d1095": {
+              "n": 121,
+              "orig_n": 73,
+              "orig_posted": 56,
+              "orig_pct": 76.7,
+              "ext_n": 48,
+              "ext_posted": 26,
+              "ext_pct": 54.2,
+              "fisher_p": 0.016398
+            }
+          }
         }
       },
       "cfr42_transparency_true_cd_clock": {
@@ -3366,7 +3794,9 @@
         "us_phase1_exempt": {
           "n": 49,
           "posted": 9,
-          "pct": 18.4
+          "pct": 18.4,
+          "timely_le365": 0,
+          "timely_pct": 0
         },
         "us_phase2_4_acts": {
           "n": 82,
@@ -3553,6 +3983,165 @@
             "cluster_ci_lo": 1.887016,
             "cluster_ci_hi": 18.030094,
             "cluster_p": 0.002193
+          }
+        },
+        "by_category_posting": {
+          "Clinical_Pharm_PK": {
+            "eligible": 17,
+            "ever_posted": 5,
+            "ever_pct": 29.4,
+            "timely_le365": 1,
+            "timely_pct": 5.9,
+            "ph1_n": 15,
+            "ph1_ever": 3,
+            "ph1_timely": 1,
+            "ph24_n": 2,
+            "ph24_ever": 2,
+            "ph24_timely": 0
+          },
+          "Confirmatory_Phase3": {
+            "eligible": 44,
+            "ever_posted": 38,
+            "ever_pct": 86.4,
+            "timely_le365": 27,
+            "timely_pct": 61.4,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 44,
+            "ph24_ever": 38,
+            "ph24_timely": 27
+          },
+          "EastAsian_Bridging": {
+            "eligible": 11,
+            "ever_posted": 7,
+            "ever_pct": 63.6,
+            "timely_le365": 2,
+            "timely_pct": 18.2,
+            "ph1_n": 4,
+            "ph1_ever": 2,
+            "ph1_timely": 0,
+            "ph24_n": 6,
+            "ph24_ever": 4,
+            "ph24_timely": 2
+          },
+          "Phase1_2_Signal_Expansion": {
+            "eligible": 116,
+            "ever_posted": 65,
+            "ever_pct": 56,
+            "timely_le365": 30,
+            "timely_pct": 25.9,
+            "ph1_n": 43,
+            "ph1_ever": 8,
+            "ph1_timely": 1,
+            "ph24_n": 73,
+            "ph24_ever": 57,
+            "ph24_timely": 29
+          },
+          "Phase4_Safety_PV": {
+            "eligible": 11,
+            "ever_posted": 9,
+            "ever_pct": 81.8,
+            "timely_le365": 1,
+            "timely_pct": 9.1,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 11,
+            "ph24_ever": 9,
+            "ph24_timely": 1
+          }
+        },
+        "ph24_sponsor_common_horizon": {
+          "median_fu_orig_yr": 9.07,
+          "median_fu_ext_yr": 6.54,
+          "mw_fu_p": 0.016952,
+          "logistic_ph24_fu_adjusted": {
+            "cat_confirmatory": {
+              "or": 1.649861,
+              "ci_lo": 0.54265,
+              "ci_hi": 5.016204,
+              "p": 0.377501,
+              "cluster_ci_lo": 0.66673,
+              "cluster_ci_hi": 4.082676,
+              "cluster_p": 0.278773
+            },
+            "cat_safety": {
+              "or": 0.589263,
+              "ci_lo": 0.096919,
+              "ci_hi": 3.582705,
+              "p": 0.565773,
+              "cluster_ci_lo": 0.119232,
+              "cluster_ci_hi": 2.912225,
+              "cluster_p": 0.516493
+            },
+            "cat_asian": {
+              "or": 0.420208,
+              "ci_lo": 0.049659,
+              "ci_hi": 3.555734,
+              "p": 0.426198,
+              "cluster_ci_lo": 0.137693,
+              "cluster_ci_hi": 1.282382,
+              "cluster_p": 0.127747
+            },
+            "is_accel": {
+              "or": 0.677277,
+              "ci_lo": 0.227325,
+              "ci_hi": 2.017833,
+              "p": 0.484179,
+              "cluster_ci_lo": 0.12411,
+              "cluster_ci_hi": 3.695937,
+              "cluster_p": 0.652651
+            },
+            "is_modern_study": {
+              "or": 1.366577,
+              "ci_lo": 0.336192,
+              "ci_hi": 5.55496,
+              "p": 0.662487,
+              "cluster_ci_lo": 0.180348,
+              "cluster_ci_hi": 10.355176,
+              "cluster_p": 0.762459
+            },
+            "is_originator_sp": {
+              "or": 5.349903,
+              "ci_lo": 1.873984,
+              "ci_hi": 15.273058,
+              "p": 0.001728,
+              "cluster_ci_lo": 1.92278,
+              "cluster_ci_hi": 14.885463,
+              "cluster_p": 0.001317
+            },
+            "fu_post_pcd_yr": {
+              "or": 1.123104,
+              "ci_lo": 0.959359,
+              "ci_hi": 1.314797,
+              "p": 0.148758,
+              "cluster_ci_lo": 1.00049,
+              "cluster_ci_hi": 1.260745,
+              "cluster_p": 0.049037
+            }
+          },
+          "fixed_horizons": {
+            "d730": {
+              "n": 131,
+              "orig_n": 77,
+              "orig_posted": 61,
+              "orig_pct": 79.2,
+              "ext_n": 54,
+              "ext_posted": 31,
+              "ext_pct": 57.4,
+              "fisher_p": 0.011153
+            },
+            "d1095": {
+              "n": 121,
+              "orig_n": 73,
+              "orig_posted": 65,
+              "orig_pct": 89,
+              "ext_n": 48,
+              "ext_posted": 30,
+              "ext_pct": 62.5,
+              "fisher_p": 0.000694
+            }
           }
         }
       },
@@ -3590,7 +4179,9 @@
         "us_phase1_exempt": {
           "n": 49,
           "posted": 9,
-          "pct": 18.4
+          "pct": 18.4,
+          "timely_le365": 0,
+          "timely_pct": 0
         },
         "us_phase2_4_acts": {
           "n": 82,
@@ -3777,6 +4368,165 @@
             "cluster_ci_lo": 1.887016,
             "cluster_ci_hi": 18.030094,
             "cluster_p": 0.002193
+          }
+        },
+        "by_category_posting": {
+          "Clinical_Pharm_PK": {
+            "eligible": 17,
+            "ever_posted": 5,
+            "ever_pct": 29.4,
+            "timely_le365": 1,
+            "timely_pct": 5.9,
+            "ph1_n": 15,
+            "ph1_ever": 3,
+            "ph1_timely": 1,
+            "ph24_n": 2,
+            "ph24_ever": 2,
+            "ph24_timely": 0
+          },
+          "Confirmatory_Phase3": {
+            "eligible": 44,
+            "ever_posted": 38,
+            "ever_pct": 86.4,
+            "timely_le365": 27,
+            "timely_pct": 61.4,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 44,
+            "ph24_ever": 38,
+            "ph24_timely": 27
+          },
+          "EastAsian_Bridging": {
+            "eligible": 11,
+            "ever_posted": 7,
+            "ever_pct": 63.6,
+            "timely_le365": 2,
+            "timely_pct": 18.2,
+            "ph1_n": 4,
+            "ph1_ever": 2,
+            "ph1_timely": 0,
+            "ph24_n": 6,
+            "ph24_ever": 4,
+            "ph24_timely": 2
+          },
+          "Phase1_2_Signal_Expansion": {
+            "eligible": 116,
+            "ever_posted": 65,
+            "ever_pct": 56,
+            "timely_le365": 30,
+            "timely_pct": 25.9,
+            "ph1_n": 43,
+            "ph1_ever": 8,
+            "ph1_timely": 1,
+            "ph24_n": 73,
+            "ph24_ever": 57,
+            "ph24_timely": 29
+          },
+          "Phase4_Safety_PV": {
+            "eligible": 11,
+            "ever_posted": 9,
+            "ever_pct": 81.8,
+            "timely_le365": 1,
+            "timely_pct": 9.1,
+            "ph1_n": 0,
+            "ph1_ever": 0,
+            "ph1_timely": 0,
+            "ph24_n": 11,
+            "ph24_ever": 9,
+            "ph24_timely": 1
+          }
+        },
+        "ph24_sponsor_common_horizon": {
+          "median_fu_orig_yr": 9.07,
+          "median_fu_ext_yr": 6.54,
+          "mw_fu_p": 0.016952,
+          "logistic_ph24_fu_adjusted": {
+            "cat_confirmatory": {
+              "or": 1.649861,
+              "ci_lo": 0.54265,
+              "ci_hi": 5.016204,
+              "p": 0.377501,
+              "cluster_ci_lo": 0.66673,
+              "cluster_ci_hi": 4.082676,
+              "cluster_p": 0.278773
+            },
+            "cat_safety": {
+              "or": 0.589263,
+              "ci_lo": 0.096919,
+              "ci_hi": 3.582705,
+              "p": 0.565773,
+              "cluster_ci_lo": 0.119232,
+              "cluster_ci_hi": 2.912225,
+              "cluster_p": 0.516493
+            },
+            "cat_asian": {
+              "or": 0.420208,
+              "ci_lo": 0.049659,
+              "ci_hi": 3.555734,
+              "p": 0.426198,
+              "cluster_ci_lo": 0.137693,
+              "cluster_ci_hi": 1.282382,
+              "cluster_p": 0.127747
+            },
+            "is_accel": {
+              "or": 0.677277,
+              "ci_lo": 0.227325,
+              "ci_hi": 2.017833,
+              "p": 0.484179,
+              "cluster_ci_lo": 0.12411,
+              "cluster_ci_hi": 3.695937,
+              "cluster_p": 0.652651
+            },
+            "is_modern_study": {
+              "or": 1.366577,
+              "ci_lo": 0.336192,
+              "ci_hi": 5.55496,
+              "p": 0.662487,
+              "cluster_ci_lo": 0.180348,
+              "cluster_ci_hi": 10.355176,
+              "cluster_p": 0.762459
+            },
+            "is_originator_sp": {
+              "or": 5.349903,
+              "ci_lo": 1.873984,
+              "ci_hi": 15.273058,
+              "p": 0.001728,
+              "cluster_ci_lo": 1.92278,
+              "cluster_ci_hi": 14.885463,
+              "cluster_p": 0.001317
+            },
+            "fu_post_pcd_yr": {
+              "or": 1.123104,
+              "ci_lo": 0.959359,
+              "ci_hi": 1.314797,
+              "p": 0.148758,
+              "cluster_ci_lo": 1.00049,
+              "cluster_ci_hi": 1.260745,
+              "cluster_p": 0.049037
+            }
+          },
+          "fixed_horizons": {
+            "d730": {
+              "n": 131,
+              "orig_n": 77,
+              "orig_posted": 61,
+              "orig_pct": 79.2,
+              "ext_n": 54,
+              "ext_posted": 31,
+              "ext_pct": 57.4,
+              "fisher_p": 0.011153
+            },
+            "d1095": {
+              "n": 121,
+              "orig_n": 73,
+              "orig_posted": 65,
+              "orig_pct": 89,
+              "ext_n": 48,
+              "ext_posted": 30,
+              "ext_pct": 62.5,
+              "fisher_p": 0.000694
+            }
           }
         }
       }
@@ -5575,7 +6325,7 @@
       "pmda_more_restrictive": 1,
       "historical_resolved_split_flag": 0,
       "clause_domain": "Sex-Eligibility (Women vs Adults) + Supplemental HER2+/PIK3CA Split",
-      "verbatim_dated_anchor": "EMA SmPC 4.1 (2016-11-09; EC 2025-03-06) restricts fulvestrant combination strictly to 'women' vs FDA 'adults' (2015-02-03; SPL 2026-07-02); FDA SUPPL 2025-04-23 & 2026-06-24 further added inavolisib+fulvestrant and PATINA HER2+ maintenance not yet in EMA/PMDA."
+      "verbatim_dated_anchor": "EMA SmPC 4.1 (2016-11-09; EC 2025-03-06) restricts fulvestrant combination strictly to 'women' vs FDA 'adults' (2015-02-03; SPL 2026-07-02); FDA SUPPL 2025-04-23 added inavolisib+fulvestrant (pre-PMDA cutoff; absent in EMA/PMDA) and FDA SUPPL 2026-06-24 added PATINA HER2+ maintenance (absent in EMA; post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
     },
     {
       "brand": "KISQALI",
@@ -5668,10 +6418,10 @@
       "clinical_gate_or_combo_clause": 1,
       "ema_more_restrictive": 1,
       "fda_more_restrictive": 0,
-      "pmda_more_restrictive": 1,
+      "pmda_more_restrictive": "",
       "historical_resolved_split_flag": 1,
       "clause_domain": "Monotherapy Omission & Sex-Eligibility + Supplemental ESR1m Combo",
-      "verbatim_dated_anchor": "Persistent synchronous split since initial 2017 FDA approval (2017-09-28; SPL 2026-09-18): FDA authorizes monotherapy and 'adults' in MBC, whereas EMA SmPC 4.1 (2018-09-26; EC 2026-08-25) omits monotherapy and restricts MBC to 'women'; FDA SUPPL 2026-09-18 additionally added imlunestrant combination for ESR1m MBC. Historical resolved note: FDA mandated Ki-67 >=20% in adjuvant EBC (Oct 2021-Mar 2023)."
+      "verbatim_dated_anchor": "Concurrent active-label split from EU authorization onward (EMA 2018-09-26, EC 2026-08-25; FDA initial 2017-09-28, SPL 2026-09-18): FDA authorizes monotherapy and 'adults' in MBC, whereas EMA SmPC 4.1 omits monotherapy and restricts MBC to 'women'; FDA SUPPL 2026-09-18 added imlunestrant combination for ESR1m MBC (post-Feb 2026 PMDA cutoff, unevaluable for Japan). Historical resolved note: FDA mandated Ki-67 >=20% in adjuvant EBC (Oct 2021-Mar 2023)."
     },
     {
       "brand": "LYNPARZA",
@@ -5828,10 +6578,10 @@
       "clinical_gate_or_combo_clause": 1,
       "ema_more_restrictive": 1,
       "fda_more_restrictive": 0,
-      "pmda_more_restrictive": 1,
+      "pmda_more_restrictive": "",
       "historical_resolved_split_flag": 0,
       "clause_domain": "HER2-Low/Ultralow Endocrine-Unsuitability Gate + Early HER2+ Split",
-      "verbatim_dated_anchor": "EMA SmPC 4.1 (EC 2026-10-20) adds an active synchronous restriction in HR+/HER2-low and HER2-ultralow MBC requiring patients 'are not considered suitable for endocrine therapy as the next line of treatment' (absent from FDA SPL 2026-05-15); FDA SUPPL Apr-May 2026 additionally expanded into neoadjuvant/adjuvant HER2+ EBC absent in EMA/PMDA."
+      "verbatim_dated_anchor": "EMA SmPC 4.1 (EC 2026-10-20) adds an active concurrent restriction in HR+/HER2-low and HER2-ultralow MBC requiring patients 'are not considered suitable for endocrine therapy as the next line of treatment' (absent from FDA SPL 2026-05-15); FDA SUPPL Apr-May 2026 additionally expanded into neoadjuvant/adjuvant HER2+ EBC absent in EMA (post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
     },
     {
       "brand": "TUKYSA",
@@ -5924,10 +6674,10 @@
       "clinical_gate_or_combo_clause": 1,
       "ema_more_restrictive": 1,
       "fda_more_restrictive": 0,
-      "pmda_more_restrictive": 1,
+      "pmda_more_restrictive": "",
       "historical_resolved_split_flag": 0,
       "clause_domain": "Asymmetric Cross-Product Label Wording Lag (1L TNBC + Sacituzumab)",
-      "verbatim_dated_anchor": "FDA SUPPL 2026-06-24 (verified USPI 2026-10-27 Sec 1.20) explicitly adds 1L PD-L1 CPS>=10 mTNBC + sacituzumab govitecan; although EMA Trodelvy SmPC 4.1 already authorizes this combination regimen in Europe, EMA Keytruda SmPC 4.1 (EC 2026-10-16) and PMDA list chemotherapy combinations only."
+      "verbatim_dated_anchor": "FDA SUPPL 2026-06-24 (verified USPI 2026-10-27 Sec 1.20) explicitly adds 1L PD-L1 CPS>=10 mTNBC + sacituzumab govitecan; although EMA Trodelvy SmPC 4.1 already authorizes this combination regimen in Europe, EMA Keytruda SmPC 4.1 (EC 2026-10-16) lists chemotherapy combinations only (post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
     },
     {
       "brand": "MARGENZA",
@@ -6084,10 +6834,10 @@
       "clinical_gate_or_combo_clause": 1,
       "ema_more_restrictive": 1,
       "fda_more_restrictive": 0,
-      "pmda_more_restrictive": 1,
+      "pmda_more_restrictive": "",
       "historical_resolved_split_flag": 0,
-      "clause_domain": "TNBC First-Line Modifier & PMDA Archive Cutoff Split",
-      "verbatim_dated_anchor": "EMA SmPC 4.1 (EC 2026-07-29) explicitly restricts PD-(L)1-ineligible TNBC to 'first-line treatment', whereas archived FDA USPI Sec 1.2 (SPL 2026-05-27) omits an explicit first-line modifier; PMDA English archive (2024-12-27 first-in-world, -21 d vs FDA; cutoff Feb 2026) reflects initial HR+/HER2- MBC approval."
+      "clause_domain": "Supplemental TNBC First-Line Modifier Split",
+      "verbatim_dated_anchor": "In the 2026 supplemental TNBC expansion, EMA SmPC 4.1 (EC 2026-07-29) explicitly restricts PD-(L)1-ineligible TNBC to 'first-line treatment', whereas archived FDA USPI Sec 1.2 (SPL 2026-05-27) omits an explicit first-line modifier; both 2026 TNBC expansions occurred after the Feb 19, 2026 PMDA approval archive cutoff (unevaluable for Japan; initial PMDA HR+/HER2- MBC approval 2024-12-27, -21 d vs FDA)."
     },
     {
       "brand": "INLURIYO",
@@ -6116,10 +6866,10 @@
       "clinical_gate_or_combo_clause": 1,
       "ema_more_restrictive": 1,
       "fda_more_restrictive": 0,
-      "pmda_more_restrictive": 1,
+      "pmda_more_restrictive": "",
       "historical_resolved_split_flag": 0,
       "clause_domain": "Supplemental Abemaciclib Combo + PMDA HR+ vs FDA/EMA ER+",
-      "verbatim_dated_anchor": "FDA SUPPL 2026-09-18 (SPL 2026-09-18) adds abemaciclib combination for ER+/HER2-/ESR1m MBC; EMA SmPC 4.1 (2026-01-09; EC 2026-02-20) and PMDA (2025-12-22) remain monotherapy-only, while PMDA covers broader HR+ disease versus FDA/EMA ER-positive."
+      "verbatim_dated_anchor": "FDA SUPPL 2026-09-18 (SPL 2026-09-18) adds abemaciclib combination for ER+/HER2-/ESR1m MBC; EMA SmPC 4.1 (2026-01-09; EC 2026-02-20) remains monotherapy-only, while the Sep 2026 FDA combination expansion is post-Feb 2026 PMDA cutoff (unevaluable for Japan; initial PMDA 2025-12-22 monotherapy covers broader HR+ vs FDA/EMA ER+)."
     }
   ]
 }

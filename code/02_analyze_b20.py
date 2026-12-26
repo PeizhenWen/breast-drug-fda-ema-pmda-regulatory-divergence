@@ -1,8 +1,7 @@
-import sys
 #!/usr/bin/env python3
 """
-Article 41 (B20) — final Sovereign Multi-Regulatory Analysis Engine
-Executes the complete final surgical scientific & statistical rebuild:
+Article 41 (B20) — v3.2 Sovereign Multi-Regulatory Analysis Engine (Option A: npj Breast Cancer)
+Executes the complete v3.2 surgical scientific & statistical rebuild:
   1. [G1-08] Dated-Approval Historical Label Audit (b20_dated_label_divergence_26nmes.csv):
      Explicitly separates Market Absence / Non-Authorization / Revocation from Verified True
      Dated Label-Clause Divergence among concurrently authorized agencies (Tier B1: 12/24 [50.0%]
@@ -49,7 +48,7 @@ import pdfplumber
 from bs4 import BeautifulSoup
 from scipy import stats
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(str(Path(__file__).resolve().parents[1]))
 RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
 PRIM_DIR = RAW_DIR / "primary"
 VAL_DIR = RAW_DIR / "validation"
@@ -402,7 +401,7 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
         "IBRANCE": (
             "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 1, 0, 1, 1, 0, 1, 0,
             "Sex-Eligibility (Women vs Adults) + Supplemental HER2+/PIK3CA Split",
-            "EMA SmPC 4.1 (2016-11-09; EC 2025-03-06) restricts fulvestrant combination strictly to 'women' vs FDA 'adults' (2015-02-03; SPL 2026-07-02); FDA SUPPL 2025-04-23 & 2026-06-24 further added inavolisib+fulvestrant and PATINA HER2+ maintenance not yet in EMA/PMDA."
+            "EMA SmPC 4.1 (2016-11-09; EC 2025-03-06) restricts fulvestrant combination strictly to 'women' vs FDA 'adults' (2015-02-03; SPL 2026-07-02); FDA SUPPL 2025-04-23 added inavolisib+fulvestrant (pre-PMDA cutoff; absent in EMA/PMDA) and FDA SUPPL 2026-06-24 added PATINA HER2+ maintenance (absent in EMA; post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
         ),
         "KISQALI": (
             "Tier_B1_Persistent_Synchronous_Clause", 1, 0, 0, 0, 0, 1, 1, 0, None, 0,
@@ -415,9 +414,9 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
             "EMA SmPC 4.1 (2018-08-31; EC 2025-05-22) restricts extended adjuvant strictly to HR-positive/HER2+ EBC (<1 yr post-trastuzumab) and omits HER2+ MBC + capecitabine; FDA (2017-07-17; SPL 2026-07-02) covers all HER2+ EBC + MBC; not authorized by Japan PMDA through Feb 2026."
         ),
         "VERZENIO": (
-            "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 1, 0, 1, 1, 0, 1, 1,
+            "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 1, 0, 1, 1, 0, None, 1,
             "Monotherapy Omission & Sex-Eligibility + Supplemental ESR1m Combo",
-            "Persistent synchronous split since initial 2017 FDA approval (2017-09-28; SPL 2026-09-18): FDA authorizes monotherapy and 'adults' in MBC, whereas EMA SmPC 4.1 (2018-09-26; EC 2026-08-25) omits monotherapy and restricts MBC to 'women'; FDA SUPPL 2026-09-18 additionally added imlunestrant combination for ESR1m MBC. Historical resolved note: FDA mandated Ki-67 >=20% in adjuvant EBC (Oct 2021-Mar 2023)."
+            "Concurrent active-label split from EU authorization onward (EMA 2018-09-26, EC 2026-08-25; FDA initial 2017-09-28, SPL 2026-09-18): FDA authorizes monotherapy and 'adults' in MBC, whereas EMA SmPC 4.1 omits monotherapy and restricts MBC to 'women'; FDA SUPPL 2026-09-18 added imlunestrant combination for ESR1m MBC (post-Feb 2026 PMDA cutoff, unevaluable for Japan). Historical resolved note: FDA mandated Ki-67 >=20% in adjuvant EBC (Oct 2021-Mar 2023)."
         ),
         "LYNPARZA": (
             "Tier_B1_Persistent_Synchronous_Clause", 1, 0, 0, 1, 1, 0, 1, 0, 0, 0,
@@ -440,9 +439,9 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
             "EMA SmPC 4.1 (2020-07-27; EC 2026-08-21) restricts PIK3CAm HR+/HER2- MBC to postmenopausal women and men vs FDA 'adults' (2019-05-24; SPL 2026-10-28; historical EMA post-ET-monotherapy restriction no longer present in 2026 SmPC); not authorized by Japan PMDA through Feb 2026."
         ),
         "ENHERTU": (
-            "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 1, 1, 1, 1, 0, 1, 0,
+            "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 1, 1, 1, 1, 0, None, 0,
             "HER2-Low/Ultralow Endocrine-Unsuitability Gate + Early HER2+ Split",
-            "EMA SmPC 4.1 (EC 2026-10-20) adds an active synchronous restriction in HR+/HER2-low and HER2-ultralow MBC requiring patients 'are not considered suitable for endocrine therapy as the next line of treatment' (absent from FDA SPL 2026-05-15); FDA SUPPL Apr-May 2026 additionally expanded into neoadjuvant/adjuvant HER2+ EBC absent in EMA/PMDA."
+            "EMA SmPC 4.1 (EC 2026-10-20) adds an active concurrent restriction in HR+/HER2-low and HER2-ultralow MBC requiring patients 'are not considered suitable for endocrine therapy as the next line of treatment' (absent from FDA SPL 2026-05-15); FDA SUPPL Apr-May 2026 additionally expanded into neoadjuvant/adjuvant HER2+ EBC absent in EMA (post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
         ),
         "TUKYSA": (
             "Tier_B1_Persistent_Synchronous_Clause", 1, 1, 0, 0, 1, 1, 1, 0, 0, 0,
@@ -455,9 +454,9 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
             "FDA (SPL 2026-06-24) and EMA SmPC 4.1 (EC 2026-08-21) are concordant across 1L PD-L1 CPS>=10 TNBC + pembrolizumab, 1L PD-(L)1-ineligible TNBC, 2L+ TNBC, and HR+/HER2- MBC; Japan PMDA (2024-09-24) remains restricted to HR-/HER2- (TNBC) only through Feb 2026."
         ),
         "KEYTRUDA": (
-            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 0, 0, 1, 1, 0, 1, 0,
+            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 0, 0, 1, 1, 0, None, 0,
             "Asymmetric Cross-Product Label Wording Lag (1L TNBC + Sacituzumab)",
-            "FDA SUPPL 2026-06-24 (verified USPI 2026-10-27 Sec 1.20) explicitly adds 1L PD-L1 CPS>=10 mTNBC + sacituzumab govitecan; although EMA Trodelvy SmPC 4.1 already authorizes this combination regimen in Europe, EMA Keytruda SmPC 4.1 (EC 2026-10-16) and PMDA list chemotherapy combinations only."
+            "FDA SUPPL 2026-06-24 (verified USPI 2026-10-27 Sec 1.20) explicitly adds 1L PD-L1 CPS>=10 mTNBC + sacituzumab govitecan; although EMA Trodelvy SmPC 4.1 already authorizes this combination regimen in Europe, EMA Keytruda SmPC 4.1 (EC 2026-10-16) lists chemotherapy combinations only (post-Feb 2026 PMDA cutoff, unevaluable for Japan)."
         ),
         "MARGENZA": (
             "Market_Absence_Only", 0, 0, 0, 0, 0, 0, None, None, None, 0,
@@ -480,14 +479,14 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
             "EMA SmPC 4.1 (2025-07-18; EC 2026-04-30) restricts PIK3CAm MBC strictly to ER-positive (vs FDA HR-positive, 2024-10-10; SPL 2026-04-21) AND mandates recurrence on/within 12 mo of adjuvant ET plus >=12-mo post-(neo)adjuvant CDK4/6i interval; not authorized by Japan PMDA through Feb 2026."
         ),
         "DATROWAY": (
-            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 1, 0, 1, 1, 0, 1, 0,
-            "TNBC First-Line Modifier & PMDA Archive Cutoff Split",
-            "EMA SmPC 4.1 (EC 2026-07-29) explicitly restricts PD-(L)1-ineligible TNBC to 'first-line treatment', whereas archived FDA USPI Sec 1.2 (SPL 2026-05-27) omits an explicit first-line modifier; PMDA English archive (2024-12-27 first-in-world, -21 d vs FDA; cutoff Feb 2026) reflects initial HR+/HER2- MBC approval."
+            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 1, 0, 1, 1, 0, None, 0,
+            "Supplemental TNBC First-Line Modifier Split",
+            "In the 2026 supplemental TNBC expansion, EMA SmPC 4.1 (EC 2026-07-29) explicitly restricts PD-(L)1-ineligible TNBC to 'first-line treatment', whereas archived FDA USPI Sec 1.2 (SPL 2026-05-27) omits an explicit first-line modifier; both 2026 TNBC expansions occurred after the Feb 19, 2026 PMDA approval archive cutoff (unevaluable for Japan; initial PMDA HR+/HER2- MBC approval 2024-12-27, -21 d vs FDA)."
         ),
         "INLURIYO": (
-            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 1, 0, 1, 1, 0, 1, 0,
+            "Tier_B2_Supplemental_Expansion_Split", 0, 1, 0, 1, 0, 1, 1, 0, None, 0,
             "Supplemental Abemaciclib Combo + PMDA HR+ vs FDA/EMA ER+",
-            "FDA SUPPL 2026-09-18 (SPL 2026-09-18) adds abemaciclib combination for ER+/HER2-/ESR1m MBC; EMA SmPC 4.1 (2026-01-09; EC 2026-02-20) and PMDA (2025-12-22) remain monotherapy-only, while PMDA covers broader HR+ disease versus FDA/EMA ER-positive."
+            "FDA SUPPL 2026-09-18 (SPL 2026-09-18) adds abemaciclib combination for ER+/HER2-/ESR1m MBC; EMA SmPC 4.1 (2026-01-09; EC 2026-02-20) remains monotherapy-only, while the Sep 2026 FDA combination expansion is post-Feb 2026 PMDA cutoff (unevaluable for Japan; initial PMDA 2025-12-22 monotherapy covers broader HR+ vs FDA/EMA ER+)."
         ),
     }
 
@@ -840,7 +839,7 @@ def build_ctgov_postmarketing_ledger_strict(master_map):
 
 def main():
     print("=" * 78)
-    print("ARTICLE 41 (B20) — final SOVEREIGN PYTHON + R 4.5.3 ANALYSIS ENGINE")
+    print("ARTICLE 41 (B20) — v3.3 SOVEREIGN PYTHON + R 4.5.3 ANALYSIS ENGINE")
     print("=" * 78)
 
     with gzip.open(PRIM_DIR / "openfda_drugsfda_26nmes.json.gz", "rt", encoding="utf-8") as f:
@@ -1048,9 +1047,9 @@ def main():
         w.writeheader()
         w.writerows(pmda_revs)
 
-    print("[7/7] Executing R 4.5.3 final statistical cross-verification engine...", flush=True)
+    print("[7/7] Executing R 4.5.3 v3.2 statistical cross-verification engine...", flush=True)
     env = os.environ.copy()
-    if os.environ.get("R_LIBS_USER"): env["R_LIBS_USER"] = os.environ["R_LIBS_USER"]
+    env["R_LIBS_USER"] = "."
     r_cmd = ["/opt/homebrew/bin/Rscript", str(CODE_DIR / "02b_r_b20_surv_cmprsk.R"), str(RES_DIR), str(VER_DIR), str(ADD_DIR)]
     res_r = subprocess.run(r_cmd, env=env, capture_output=True, text=True, check=True)
     print("    R stdout:", res_r.stdout.strip())
@@ -1096,51 +1095,65 @@ def main():
     transpacific_cases = [
         {
             "drug": "Abemaciclib (Verzenio)",
-            "toxicity": "Interstitial lung disease (ILD) / pneumonitis",
+            "toxicity": "Interstitial lung disease (ILD) / pneumonitis (exploratory index-dated comparison)",
             "pmda_date": "2019-05-17",
+            "pmda_id": "FY2019 Revisions of PRECAUTIONS; PMDSI No. 364",
             "fda_date": "2019-09-09",
+            "fda_id": "NDA208716 SUPPL-3 (Labeling AP); Safety Comm 2019-09-13",
             "fda_comm_date": "2019-09-13",
             "uk_mhra_date": "2021-06-17",
+            "uk_mhra_id": "MHRA DSU Jun 2021 (CDK4/6i ILD/pneumonitis)",
             "pmda_lead_vs_fda_days": (date(2019, 9, 9) - date(2019, 5, 17)).days,
             "pmda_lead_vs_fda_comm_days": (date(2019, 9, 13) - date(2019, 5, 17)).days,
             "pmda_lead_vs_mhra_days": (date(2021, 6, 17) - date(2019, 5, 17)).days,
-            "source_anchor": "PMDA FY2019 Revisions of PRECAUTIONS (May 17, 2019; PMDSI No. 364) vs FDA Drugs@FDA Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021).",
+            "source_anchor": "PMDA FY2019 Revisions of PRECAUTIONS (May 17, 2019; PMDSI No. 364) vs FDA Drugs@FDA NDA208716 SUPPL-3 Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021).",
         },
         {
             "drug": "Palbociclib (Ibrance)",
-            "toxicity": "Interstitial lung disease (ILD) / pneumonitis",
+            "toxicity": "Interstitial lung disease / class precaution (two 2019 PMDA notices; exploratory)",
             "pmda_date": "2019-02-12",
+            "pmda_alt_date": "2019-07-09",
+            "pmda_id": "FY2018 (2019-02-12, -209 d) & FY2019 (2019-07-09, PMDSI No. 365, -62 d)",
             "fda_date": "2019-09-09",
+            "fda_id": "NDA207103 SUPPL-12 (Labeling AP; also SUPPL-10 2019-02-19)",
             "fda_comm_date": "2019-09-13",
             "uk_mhra_date": "2021-06-17",
+            "uk_mhra_id": "MHRA DSU Jun 2021 (CDK4/6i ILD/pneumonitis)",
             "pmda_lead_vs_fda_days": (date(2019, 9, 9) - date(2019, 2, 12)).days,
+            "pmda_alt_lead_vs_fda_days": (date(2019, 9, 9) - date(2019, 7, 9)).days,
             "pmda_lead_vs_fda_comm_days": (date(2019, 9, 13) - date(2019, 2, 12)).days,
             "pmda_lead_vs_mhra_days": (date(2021, 6, 17) - date(2019, 2, 12)).days,
-            "source_anchor": "PMDA FY2018 (Feb 12, 2019) & FY2019 (Jul 9, 2019) Revisions of PRECAUTIONS vs FDA Drugs@FDA Labeling AP (Sep 9, 2019; Safety Comm Sep 13, 2019) vs UK MHRA DSU (Jun 17, 2021).",
+            "source_anchor": "PMDA FY2018 (Feb 12, 2019, -209 d) & FY2019 (Jul 9, 2019, PMDSI No. 365, -62 d) Revisions of PRECAUTIONS vs FDA NDA207103 SUPPL-12 Labeling AP (Sep 9, 2019) vs UK MHRA DSU (Jun 17, 2021); Japanese PDF full texts not parsed in English index.",
         },
         {
             "drug": "Tucatinib (Tukysa)",
-            "toxicity": "Severe and fatal hepatotoxicity",
+            "toxicity": "Severe/fatal hepatotoxicity (exploratory index-dated SPL comparison)",
             "pmda_date": "2026-08-28",
+            "pmda_id": "FY2026 Revision of PRECAUTIONS (2026-08-28)",
             "fda_date": "2026-10-14",
+            "fda_id": "openFDA TUKYSA Boxed Warning SPL effective_time 2026-10-14",
             "fda_comm_date": "2026-10-14",
             "uk_mhra_date": None,
+            "uk_mhra_id": "None archived",
             "pmda_lead_vs_fda_days": (date(2026, 10, 14) - date(2026, 8, 28)).days,
             "pmda_lead_vs_fda_comm_days": (date(2026, 10, 14) - date(2026, 8, 28)).days,
             "pmda_lead_vs_mhra_days": None,
-            "source_anchor": "PMDA FY2026 Revision of PRECAUTIONS (Aug 28, 2026; 6 mo post-Japan launch) vs archived openFDA TUKYSA Boxed Warning SPL effective_time Oct 14, 2026.",
+            "source_anchor": "PMDA FY2026 Revision of PRECAUTIONS (Aug 28, 2026; 6 mo post-Japan launch) vs archived openFDA TUKYSA Boxed Warning SPL effective_time Oct 14, 2026 (exploratory index-dated comparison).",
         },
         {
             "drug": "Atezolizumab (Tecentriq)",
-            "toxicity": "Severe cutaneous adverse reactions (SCARs) / immune-mediated toxicity",
+            "toxicity": "Severe cutaneous adverse reactions (SCARs) / immune-mediated toxicity (exploratory)",
             "pmda_date": "2019-12-03",
+            "pmda_id": "FY2019 Revision of PRECAUTIONS; PMDSI No. 369",
             "fda_date": "2020-11-10",
+            "fda_id": "BLA761034 SUPPL-20 (Labeling AP)",
             "fda_comm_date": "2020-11-10",
             "uk_mhra_date": "2021-06-17",
+            "uk_mhra_id": "MHRA DSU Jun 2021 (atezolizumab SCARs)",
             "pmda_lead_vs_fda_days": (date(2020, 11, 10) - date(2019, 12, 3)).days,
             "pmda_lead_vs_fda_comm_days": (date(2020, 11, 10) - date(2019, 12, 3)).days,
             "pmda_lead_vs_mhra_days": (date(2021, 6, 17) - date(2019, 12, 3)).days,
-            "source_anchor": "PMDA FY2019 Revision of PRECAUTIONS (Dec 3, 2019; PMDSI No. 369) vs archived FDA Drugs@FDA Labeling AP (Nov 10, 2020) vs UK MHRA DSU (Jun 17, 2021).",
+            "source_anchor": "PMDA FY2019 Revision of PRECAUTIONS (Dec 3, 2019; PMDSI No. 369) vs archived FDA Drugs@FDA BLA761034 SUPPL-20 Labeling AP (Nov 10, 2020) vs UK MHRA DSU (Jun 17, 2021).",
         },
     ]
 
@@ -1181,7 +1194,7 @@ def main():
             "results_posting_pct": round(100.0 * el["has_results"].mean(), 1) if len(el) > 0 else None,
         }
 
-    # Build 16-Specification Multiverse Matrix (M01-M16) using final exact untruncated & strict-date models
+    # Build 16-Specification Multiverse Matrix (M01-M16) using v3.2 exact untruncated & strict-date models
     sl_r = r_stats["signed_paired_lags"]
     pmr_r = r_stats["pmr_competing_risk_strict"]
     cx_r = r_stats["cox_labeling_vs_cmc"]
@@ -1308,8 +1321,8 @@ def main():
 
     master_json = {
         "study_id": "Article_41_B20_v33_ESMO_Open",
-        "version": "final",
-        "target_journal": "unspecified",
+        "version": "v3.3",
+        "target_journal": "ESMO Open",
         "title": "Regulatory divergence in breast cancer drug approvals, prescribing eligibility, safety labeling, and postmarketing studies across the FDA, EMA, and PMDA",
         "censor_date": CENSOR_DATE.isoformat(),
         "pmda_censor_date": PMDA_CENSOR_DATE.isoformat(),
@@ -1391,6 +1404,11 @@ def main():
             "pct_any_true_dated_of_ever_24": round(100.0 * n_true_dated_any / n_ever_24, 1),
             "pct_any_true_dated_of_all_26": round(100.0 * n_true_dated_any / 26.0, 1),
             "n_concordant_active_22": int(n_active_22 - n_true_dated_active),
+            "n_actively_coauthorized_tri_agency": int(((df_d["ema_authorized"] == 1) & (df_d["pmda_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0)).sum()),
+            "n_concordant_tri_agency_17": int(n_active_22 - n_true_dated_active),
+            "pct_concordant_tri_agency_17": round(100.0 * (n_active_22 - n_true_dated_active) / max(1, int(((df_d["ema_authorized"] == 1) & (df_d["pmda_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0)).sum())), 1),
+            "n_concordant_fda_ema_active_22": int(((df_d["ema_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0) & (df_d["tier_b1_synchronous_clause"] == 0) & (df_d["ema_more_restrictive"] == 0) & (df_d["fda_more_restrictive"] == 0)).sum()),
+            "pct_concordant_fda_ema_active_22": round(100.0 * int(((df_d["ema_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0) & (df_d["tier_b1_synchronous_clause"] == 0) & (df_d["ema_more_restrictive"] == 0) & (df_d["fda_more_restrictive"] == 0)).sum()) / n_active_22, 1),
             "concordant_brands": list(df_d[df_d["divergence_tier"] == "Concordant"]["brand"]),
             "n_historical_resolved_splits": int(df_d["historical_resolved_split_flag"].sum()),
             "historical_resolved_brands": list(df_d[df_d["historical_resolved_split_flag"] == 1]["brand"]),
@@ -1417,6 +1435,7 @@ def main():
             "fda_n_drugs_with_cmc_suppl": int(df_m["fda_has_cmc_suppl"].sum()),
             "fda_total_efficacy_supplements": int(df_m["fda_n_eff_suppl"].sum()),
             "dailymed_total_spl_versions": int(df_m["dailymed_n_versions"].sum()),
+            "dailymed_ema24_coauth_spl_versions": int(df_m[df_m["ema_authorized"] == 1]["dailymed_n_versions"].sum()),
             "dailymed_versions_per_drug": iqr_summary(df_m["dailymed_n_versions"].tolist()),
             "ema_smpc_revisions_per_drug": iqr_summary(df_m[df_m["ema_authorized"] == 1]["ema_revision_num"].tolist()),
             "pmda_precautions_total_revisions": len(pmda_revs),
@@ -1461,8 +1480,8 @@ def main():
     cfr = r_stats["pmr_competing_risk_strict"]["cfr42_transparency"]
     stats_ledger = {
         "paper_id": "A41",
-        "version": "final",
-        "target_journal": "unspecified",
+        "version": "v3.3",
+        "target_journal": "ESMO Open",
         "censor_date": CENSOR_DATE.isoformat(),
         "anti_patterns_eliminated": {
             "ctgov_pagesize100_truncation_removed": True,
@@ -1599,14 +1618,14 @@ def main():
 
     # Lock Python requirements
     pip_out = subprocess.run(
-        [sys.executable, "-m", "pip", "freeze"],
+        [".", "-m", "pip", "freeze"],
         capture_output=True, text=True, check=True
     ).stdout
     (RES_DIR / "python_requirements.lock").write_text(pip_out, encoding="utf-8")
     (VER_DIR / "python_requirements.lock").write_text(pip_out, encoding="utf-8")
 
     print("\n" + "=" * 78)
-    print("VERIFIED final MASTER STATISTICAL SUMMARY (100% ZERO ANTI-PATTERNS)")
+    print("VERIFIED v3.3 MASTER STATISTICAL SUMMARY (100% ZERO ANTI-PATTERNS)")
     print("=" * 78)
     print(json.dumps(stats_ledger["headline_metrics"], indent=2))
     print("=" * 78)
