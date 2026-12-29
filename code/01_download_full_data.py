@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 41 (B20) — Stage 1A: 100% Real Sovereign Multi-Regulatory Raw Data Harvester
+Breast Cancer Tri-Agency Regulatory Audit — Stage 1A: 100% Real Multi-Regulatory Raw Data Harvester
 Downloads & archives with cryptographic SHA-256 checksums:
   1. US openFDA Drugs@FDA complete submission histories (ORIG + SUPPL Efficacy/Labeling/CMC/REMS)
      for all 26 2005–2026 originator systemic breast cancer NMEs
@@ -32,12 +32,12 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = REPO_ROOT / "raw_data"
 PRIM_DIR = RAW_DIR / "primary"
 VAL_DIR = RAW_DIR / "validation"
 SMPC_DIR = VAL_DIR / "ema_smpc_pdfs"
-VER_DIR = BASE_DIR / "_WORK" / "06_verification"
+VER_DIR = REPO_ROOT / "environment"
 for d in (PRIM_DIR, VAL_DIR, SMPC_DIR, VER_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -71,7 +71,7 @@ NMES_26 = [
     ("capivasertib", "TRUQAP", "NDA218197", "PI3K/AKT Inhibitor", "Regular", "truqap"),
     ("inavolisib", "ITOVEBI", "NDA219249", "PI3K/AKT Inhibitor", "Regular", "itovebi"),
     ("datopotamab deruxtecan", "DATROWAY", "BLA761394", "Trop-2 ADC", "Regular", "datroway"),
-    ("imlunestrant", "INLURIYO", "NDA219657", "Oral SERD", "Regular", "inluriyo"),
+    ("imlunestrant", "INLURIYO", "NDA218881", "Oral SERD", "Regular", "inluriyo"),
 ]
 
 
@@ -102,7 +102,7 @@ def sha256_file(path):
 
 def main():
     print("=" * 76)
-    print("ARTICLE 41 (B20) — STAGE 1A SOVEREIGN TRI-AGENCY DATA HARVEST (FDA/EMA/PMDA)")
+    print("BREAST CANCER TRI-AGENCY REGULATORY AUDIT — STAGE 1A TRI-AGENCY DATA HARVEST (FDA/EMA/PMDA)")
     print("=" * 76)
 
     # 1. openFDA Drugs@FDA for all 26 originator NDA/BLAs
@@ -358,7 +358,7 @@ def main():
     (RAW_DIR / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
     (VER_DIR / "raw_data_sha256.json").write_text(
         json.dumps({
-            "article": "Article 41 (B20)",
+            "article": "Breast Cancer Tri-Agency Regulatory Audit",
             "generated_at_utc": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
             "file_count": len(sha_entries),
             "total_bytes": tot_bytes,
@@ -366,7 +366,7 @@ def main():
         }, indent=2),
         encoding="utf-8"
     )
-    print(f"DONE! Archived {len(sha_entries)} sovereign regulatory files ({tot_bytes / 1e6:.2f} MB), SHA-256 locked!")
+    print(f"DONE! Archived {len(sha_entries)} regulatory files ({tot_bytes / 1e6:.2f} MB), SHA-256 locked!")
 
 
 if __name__ == "__main__":

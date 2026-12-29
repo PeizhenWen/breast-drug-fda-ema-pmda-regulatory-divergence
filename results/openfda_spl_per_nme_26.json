@@ -1,0 +1,184 @@
+[
+  {
+    "brand": "ABRAXANE",
+    "inn": "paclitaxel protein-bound",
+    "orig_bw": 1,
+    "spl_total": 4,
+    "spl_bw": 4
+  },
+  {
+    "brand": "TYKERB",
+    "inn": "lapatinib",
+    "orig_bw": 1,
+    "spl_total": 4,
+    "spl_bw": 4
+  },
+  {
+    "brand": "IXEMPRA",
+    "inn": "ixabepilone",
+    "orig_bw": 1,
+    "spl_total": 1,
+    "spl_bw": 1
+  },
+  {
+    "brand": "AVASTIN",
+    "inn": "bevacizumab",
+    "orig_bw": 0,
+    "spl_total": 8,
+    "spl_bw": 0
+  },
+  {
+    "brand": "HALAVEN",
+    "inn": "eribulin",
+    "orig_bw": 0,
+    "spl_total": 17,
+    "spl_bw": 0
+  },
+  {
+    "brand": "PERJETA",
+    "inn": "pertuzumab",
+    "orig_bw": 1,
+    "spl_total": 2,
+    "spl_bw": 2
+  },
+  {
+    "brand": "AFINITOR",
+    "inn": "everolimus",
+    "orig_bw": 0,
+    "spl_total": 19,
+    "spl_bw": 8
+  },
+  {
+    "brand": "KADCYLA",
+    "inn": "ado-trastuzumab emtansine",
+    "orig_bw": 1,
+    "spl_total": 1,
+    "spl_bw": 1
+  },
+  {
+    "brand": "IBRANCE",
+    "inn": "palbociclib",
+    "orig_bw": 0,
+    "spl_total": 3,
+    "spl_bw": 0
+  },
+  {
+    "brand": "KISQALI",
+    "inn": "ribociclib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "NERLYNX",
+    "inn": "neratinib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "VERZENIO",
+    "inn": "abemaciclib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "LYNPARZA",
+    "inn": "olaparib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "TALZENNA",
+    "inn": "talazoparib",
+    "orig_bw": 0,
+    "spl_total": 4,
+    "spl_bw": 0
+  },
+  {
+    "brand": "TECENTRIQ",
+    "inn": "atezolizumab",
+    "orig_bw": 0,
+    "spl_total": 2,
+    "spl_bw": 0
+  },
+  {
+    "brand": "PIQRAY",
+    "inn": "alpelisib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "ENHERTU",
+    "inn": "fam-trastuzumab deruxtecan",
+    "orig_bw": 1,
+    "spl_total": 1,
+    "spl_bw": 1
+  },
+  {
+    "brand": "TUKYSA",
+    "inn": "tucatinib",
+    "orig_bw": 1,
+    "spl_total": 1,
+    "spl_bw": 1
+  },
+  {
+    "brand": "TRODELVY",
+    "inn": "sacituzumab govitecan",
+    "orig_bw": 1,
+    "spl_total": 1,
+    "spl_bw": 1
+  },
+  {
+    "brand": "KEYTRUDA",
+    "inn": "pembrolizumab",
+    "orig_bw": 0,
+    "spl_total": 2,
+    "spl_bw": 0
+  },
+  {
+    "brand": "MARGENZA",
+    "inn": "margetuximab",
+    "orig_bw": 1,
+    "spl_total": 2,
+    "spl_bw": 2
+  },
+  {
+    "brand": "ORSERDU",
+    "inn": "elacestrant",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "TRUQAP",
+    "inn": "capivasertib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "ITOVEBI",
+    "inn": "inavolisib",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "DATROWAY",
+    "inn": "datopotamab deruxtecan",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  },
+  {
+    "brand": "INLURIYO",
+    "inn": "imlunestrant",
+    "orig_bw": 0,
+    "spl_total": 1,
+    "spl_bw": 0
+  }
+]

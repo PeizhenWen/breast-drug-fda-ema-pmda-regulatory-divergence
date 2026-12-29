@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """
-Article 41 (B20) — v3.2 Final (Post-Lock-4 Arbitration) Pure Vector PDF Figures for npj Breast Cancer
+Breast Cancer Tri-Agency Regulatory Audit — Reproducible Pure Vector PDF Figures
 Hard engineering & visual invariants:
   - ZERO background gridlines on every subplot (ax.grid(False))
   - Pure vector PDFs (pdf.fonttype = 42, Type 3 fonts = 0, 0 embedded raster images)
   - 100% dynamically populated counts, CIs, and P values from master_results.json (ZERO hard-coding!)
   - Exact 170.00 mm publication width, all font sizes >= 6.0 pt, < 2.5 MB each
-  - Syncs ONLY Figure_1.pdf, Figure_2.pdf, Figure_3.pdf to manuscript/Figure/
-  - Removes any stale Figure_4.pdf / Figure_5.pdf from both _WORK/04_figures/ and SUBMISSION/
 """
 
 import json
@@ -39,12 +37,12 @@ mpl.rcParams.update({
     "savefig.dpi": 300,
 })
 
-BASE_DIR = Path(str(Path(__file__).resolve().parents[1]))
-RES_DIR = BASE_DIR / "_WORK" / "03_results"
-FIG_DIR = BASE_DIR / "_WORK" / "04_figures"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RES_DIR = REPO_ROOT / "results"
+FIG_DIR = REPO_ROOT / "figures"
 PREV_DIR = FIG_DIR / "previews"
-SUB_FIG_DIR = BASE_DIR / "SUBMISSION" / "00_" / "Figure"
-for d in (FIG_DIR, PREV_DIR, SUB_FIG_DIR):
+SUB_FIG_DIR = None
+for d in (FIG_DIR, PREV_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
 W_IN = 170.0 / 25.4  # Exact 170 mm
@@ -65,7 +63,7 @@ def save_fig(fig, name, sync_submission=False):
     fig.savefig(pdf_path, format="pdf")
     fig.savefig(png_path, format="png", dpi=300)
     plt.close(fig)
-    if sync_submission:
+    if sync_submission and SUB_FIG_DIR is not None:
         shutil.copy2(pdf_path, SUB_FIG_DIR / f"{name}.pdf")
     print(f"  Saved {name}.pdf ({pdf_path.stat().st_size:,} B) + PNG preview")
 
@@ -347,32 +345,43 @@ def build_figure_2(M, df_d):
             if txt:
                 axA.text(j, y, txt, fontsize=6.4, fontweight="bold", color=tc, ha="center", va="center")
         is_b3 = int(row["tier_b3_revocation_retention"]) == 1
+        is_conc = row["divergence_tier"] == "Concordant"
         ema_mr = pd.notna(row["ema_more_restrictive"]) and int(row["ema_more_restrictive"]) == 1
         fda_mr = pd.notna(row["fda_more_restrictive"]) and int(row["fda_more_restrictive"]) == 1
         pmda_mr = pd.notna(row["pmda_more_restrictive"]) and int(row["pmda_more_restrictive"]) == 1
         if is_b3:
-            axA.text(n_cols + 0.08, y, "Withdr.", fontsize=6.1, color=C_MAUVE, fontweight="bold", va="center", ha="center")
-        elif ema_mr:
-            axA.text(n_cols + 0.08, y, "EMA>", fontsize=6.4, color=C_NAVY, fontweight="bold", va="center", ha="center")
-        elif fda_mr:
-            axA.text(n_cols + 0.08, y, "FDA>", fontsize=6.4, color=C_VERM, fontweight="bold", va="center", ha="center")
-        elif pmda_mr:
-            axA.text(n_cols + 0.08, y, "JP>", fontsize=6.4, color=C_AMBER, fontweight="bold", va="center", ha="center")
+            axA.text(n_cols + 0.16, y, "Withdr.", fontsize=6.0, color=C_MAUVE, fontweight="bold", va="center", ha="center")
+        elif is_conc:
+            axA.text(n_cols + 0.16, y, "Conc.", fontsize=6.0, color=C_TEAL, fontweight="bold", va="center", ha="center")
+        else:
+            tags = []
+            if ema_mr:
+                tags.append("EMA>")
+            if fda_mr:
+                tags.append("FDA>")
+            if pmda_mr:
+                tags.append("JP>")
+            if tags:
+                lbl_s = ",".join(tags)
+                col_s = C_NAVY if ema_mr else (C_VERM if fda_mr else C_AMBER)
+                fs_s = 5.4 if len(tags) > 1 else 6.2
+                axA.text(n_cols + 0.16, y, lbl_s, fontsize=fs_s, color=col_s, fontweight="bold", va="center", ha="center")
 
     g108 = M["dated_label_divergence_g108"]
     b1_n = g108["n_tier_b1_persistent_synchronous_clause"]
     b2o_n = g108["n_tier_b2_supplemental_expansion_only"]
     b3_n = g108["n_tier_b3_revocation_retention"]
-    for split_after in (b1_n, b1_n + b2o_n, b1_n + b2o_n + b3_n):
+    mkt_n = g108["n_market_absence_only"]
+    for split_after in (b1_n, b1_n + b2o_n, b1_n + b2o_n + b3_n, b1_n + b2o_n + b3_n + mkt_n):
         axA.axhline(n_rows - split_after - 0.5, color="#334155", ls="--", lw=0.75)
     axA.axvline(4.5, color="#334155", ls="-", lw=0.85)
 
     ylabels = [f"{r['brand'].title()}" + ("†" if int(r["historical_resolved_split_flag"]) else "") for _, r in dd.iterrows()]
     axA.set_yticks(np.arange(n_rows)[::-1])
     axA.set_yticklabels(ylabels, fontsize=6.5)
-    axA.set_xticks(list(range(n_cols)) + [n_cols + 0.08])
-    axA.set_xticklabels([c[1] for c in cols] + ["Stricter"], fontsize=6.2, fontweight="bold")
-    axA.set_xlim(-0.55, n_cols + 0.72)
+    axA.set_xticks(list(range(n_cols)) + [n_cols + 0.16])
+    axA.set_xticklabels([c[1] for c in cols] + ["Stricter"], fontsize=6.1, fontweight="bold")
+    axA.set_xlim(-0.55, n_cols + 0.96)
     axA.set_ylim(-0.6, n_rows - 0.35)
     axA.tick_params(length=0)
     for sp in ("top", "right", "bottom", "left"):
@@ -385,44 +394,50 @@ def build_figure_2(M, df_d):
     )
     panel_lbl(axA, "A", x=-0.23, y=1.02)
 
-    # Panel B: Disjoint Drug-Level Cluster Bootstrap Boxed-Warning Audit
+    # Panel B: Disjoint Drug-Level Cluster Bootstrap Boxed-Warning Audit (4 non-redundant bars; dual CI on Bar 1)
     axB = fig.add_subplot(gs[0, 1])
     sb = M["spl_deduplication_cluster_bootstrap"]["r_cluster_bootstrap"]
     dj = sb["disjoint_non_cohort_substance_clusters"]
+    dj_eq = sb["disjoint_non_cohort_equal_weight_53"]
     raw_c = sb["raw_openfda_breast_corpus"]
+    orig_o = sb["originator_26_nmes"]
+    cw_o = sb["within_26_nmes_copy_weighted"]
     bars = [
-        ("Orig. 26\n(Wilson)", sb["originator_26_nmes"]["pct"],
-         sb["originator_26_nmes"]["wilson_ci_lo_pct"], sb["originator_26_nmes"]["wilson_ci_hi_pct"], C_NAVY),
-        ("Orig. 26\n(Boot)", sb["originator_26_nmes"]["pct"],
-         sb["originator_26_nmes"]["cluster_boot_ci_lo_pct"], sb["originator_26_nmes"]["cluster_boot_ci_hi_pct"], C_SKY),
-        (f"26-Drug\nSPLs ({sb['within_26_nmes_copy_weighted']['spl_total_n']})", sb["within_26_nmes_copy_weighted"]["pct"],
-         sb["within_26_nmes_copy_weighted"]["cluster_boot_ci_lo_pct"], sb["within_26_nmes_copy_weighted"]["cluster_boot_ci_hi_pct"], C_TEAL),
-        (f"Disjoint\n{dj['n_clusters_disjoint']} Clust.", dj["pct"],
-         dj["cluster_boot_ci_lo_pct"], dj["cluster_boot_ci_hi_pct"], C_AMBER),
+        ("Orig. 26\n(9/26)", orig_o["pct"], orig_o["cluster_boot_ci_lo_pct"], orig_o["cluster_boot_ci_hi_pct"], C_NAVY),
+        (f"26-Drug\nSPLs ({cw_o['spl_total_n']})", cw_o["pct"], cw_o["cluster_boot_ci_lo_pct"], cw_o["cluster_boot_ci_hi_pct"], C_TEAL),
+        (f"Disjoint\n{dj['n_clusters_disjoint']} Clust.", dj["pct"], dj["cluster_boot_ci_lo_pct"], dj["cluster_boot_ci_hi_pct"], C_AMBER),
         ("Raw SPL\n(547/914)", raw_c["pct"], None, None, C_VERM),
     ]
     xb = np.arange(len(bars))
     for i, (lbl, val, lo, hi, col) in enumerate(bars):
-        axB.bar(i, val, width=0.58, color=col, edgecolor="#1E293B", lw=0.6, zorder=3)
-        # Exact 1-decimal rounding (note 547/914 = 59.8468 -> 59.8%)
-        val_txt = f"{(547/914*100):.1f}%" if i == 4 else f"{val:.1f}%"
-        if lo is not None and hi is not None:
+        axB.bar(i, val, width=0.56, color=col, edgecolor="#1E293B", lw=0.6, zorder=3)
+        val_txt = f"{(547/914*100):.1f}%" if i == 3 else f"{val:.1f}%"
+        if i == 0:
+            # Dual error bars on Bar 1: left = 95% Wilson CI (slate), right = 95% 26-cluster bootstrap CI (black)
+            w_lo, w_hi = orig_o["wilson_ci_lo_pct"], orig_o["wilson_ci_hi_pct"]
+            axB.errorbar([i - 0.11], [val], yerr=[[val - w_lo], [w_hi - val]], fmt="none", ecolor="#475569",
+                         elinewidth=1.1, capsize=2.5, zorder=5)
+            axB.errorbar([i + 0.11], [val], yerr=[[val - lo], [hi - val]], fmt="none", ecolor="#111111",
+                         elinewidth=1.2, capsize=2.5, zorder=5)
+            axB.text(i, max(w_hi, hi) + 2.2, val_txt, fontsize=6.4, fontweight="bold", ha="center", va="bottom")
+        elif lo is not None and hi is not None:
             axB.errorbar([i], [val], yerr=[[val - lo], [hi - val]], fmt="none", ecolor="#111111",
-                         elinewidth=1.1, capsize=2.8, zorder=5)
+                         elinewidth=1.15, capsize=2.8, zorder=5)
             axB.text(i, hi + 2.2, val_txt, fontsize=6.4, fontweight="bold", ha="center", va="bottom")
         else:
             axB.text(i, val + 2.2, val_txt, fontsize=6.4, fontweight="bold", ha="center", va="bottom", color=C_VERM)
 
-    axB.axhline(sb["originator_26_nmes"]["pct"], color=C_NAVY, ls="--", lw=0.8, zorder=1)
+    axB.axhline(orig_o["pct"], color=C_NAVY, ls="--", lw=0.8, zorder=1)
     axB.text(0.02, 0.97,
-             f"Raw diff: +{raw_c['raw_difference_pp']:.1f} pp (90.3% top-100 ANDA copies)\n"
-             f"Disjoint {dj['n_clusters_disjoint']}-cluster boot: +{dj['diff_vs_orig_pp']:.1f} pp (P={dj['disjoint_two_sample_cluster_boot_p']:.3f})",
-             transform=axB.transAxes, fontsize=6.0, va="top", ha="left",
+             f"Raw: +{raw_c['raw_difference_pp']:.1f} pp (90.3% top-100 ANDAs)\n"
+             f"Disjoint {dj['n_clusters_disjoint']}-clust.: +{dj['diff_vs_orig_pp']:.1f} pp (P={dj['disjoint_two_sample_cluster_boot_p']:.2f})\n"
+             f"1-SPL/subst.: {dj_eq['single_spl_per_substance_pct']:.1f}% (29/53; P={dj_eq['two_sample_boot_p']:.2f})",
+             transform=axB.transAxes, fontsize=5.7, va="top", ha="left",
              bbox=dict(boxstyle="round,pad=0.18", fc="#F8FAFC", ec="#CBD5E1", lw=0.55))
 
     axB.set_xticks(xb)
-    axB.set_xticklabels([b[0] for b in bars], fontsize=6.0, rotation=0, ha="center")
-    axB.set_ylim(0, 102)
+    axB.set_xticklabels([b[0] for b in bars], fontsize=6.1, rotation=0, ha="center")
+    axB.set_ylim(0, 108)
     axB.set_ylabel("Boxed Warning Prevalence (%)", fontsize=7.2, fontweight="bold")
     axB.set_title("Disjoint Cluster-Bootstrap BW Audit", fontsize=7.7, fontweight="bold", pad=6)
     axB.tick_params(axis="y", labelsize=6.6)
@@ -453,7 +468,7 @@ def build_figure_2(M, df_d):
     axC.set_xlim(-60, 1020)
     axC.set_ylim(-0.55, 3.80)
     axC.set_xlabel("Days After PMDA Index Notice (Day 0)", fontsize=7.0, fontweight="bold")
-    axC.set_title("Cross-Agency Safety-Notice Timing", fontsize=7.7, fontweight="bold", pad=6)
+    axC.set_title("Exploratory Index-Dated Notices (N = 4)", fontsize=7.5, fontweight="bold", pad=6)
     axC.tick_params(axis="x", labelsize=6.6)
     leg_c = [
         mpl.lines.Line2D([0], [0], marker="^", color="none", markerfacecolor=C_VERM, markersize=5.2, label="PMDA Index (Day 0)"),
@@ -604,14 +619,14 @@ def build_figure_3(M, df_p):
         (f"US Ph2–4\nExt\n(n={cfr['us_acts_external']['n']})", cfr["us_acts_external"]["pct"], cfr["us_acts_external"]["timely_pct"]),
     ]
     xd = np.arange(len(items_d))
-    w = 0.37
+    w = 0.36
     for i, (lbl, ev_pct, tm_pct) in enumerate(items_d):
         axD.bar(i - w / 2, ev_pct, width=w, color=C_NAVY, edgecolor="#1E293B", lw=0.5, zorder=3,
                 label="Ever Posted" if i == 0 else None)
         axD.bar(i + w / 2, tm_pct, width=w, color=C_VERM, edgecolor="#1E293B", lw=0.5, zorder=3,
                 label="Posted ≤365 d" if i == 0 else None)
-        axD.text(i - w / 2, ev_pct + 2.0, f"{ev_pct:.0f}%", fontsize=5.9, fontweight="bold", ha="center", va="bottom", color=C_NAVY)
-        axD.text(i + w / 2 + 0.03, tm_pct + 2.0, f"{tm_pct:.0f}%", fontsize=5.9, fontweight="bold", ha="center", va="bottom", color=C_VERM)
+        axD.text(i - w / 2 + 0.02, ev_pct + 2.0, f"{ev_pct:.1f}%", fontsize=5.0, fontweight="bold", ha="center", va="bottom", color=C_NAVY)
+        axD.text(i + 0.03, tm_pct + 2.0, f"{tm_pct:.1f}%", fontsize=4.8, fontweight="bold", ha="left", va="bottom", color=C_VERM)
 
     axD.axvline(1.5, ymax=0.87, color="#334155", ls="--", lw=0.75)
     axD.axvline(3.5, ymax=0.87, color="#94A3B8", ls=":", lw=0.75)
@@ -776,8 +791,8 @@ def build_figure_s2(M, df_m):
     axA.hist(ec_vals, bins=np.arange(35, 92, 5), color=C_NAVY, edgecolor="white", lw=0.8, alpha=0.88)
     med_ec = float(np.median(ec_vals))
     axA.axvline(med_ec, color=C_VERM, lw=1.45, ls="--")
-    axA.annotate(f"All n=19: med {med_ec:.0f} d\n(IQR 57–64; 39–85)\nBreast-1st n=16:\nmed {ec_bf_med:.1f} d",
-                 xy=(60, 6.2), xytext=(68.5, 6.2), fontsize=6.1, color=C_VERM, fontweight="bold",
+    axA.annotate(f"Initial EU MA (n=19):\nmed {med_ec:.1f} d (IQR 57–64)\nBreast-1st (n=16):\nmed {ec_bf_med:.1f} d",
+                 xy=(60, 6.2), xytext=(67.5, 6.3), fontsize=5.9, color=C_VERM, fontweight="bold",
                  va="top", ha="left", arrowprops=dict(arrowstyle="->", color=C_VERM, lw=0.75))
     axA.set_xlim(34, 98)
     axA.set_ylim(0, 7.8)
@@ -858,9 +873,15 @@ def build_figure_s2(M, df_m):
     for nm, (lx, ly, ha) in lbl_pos.items():
         axD.text(lx, ly, nm.title(), fontsize=6.3, ha=ha, va="center", color="#1E293B")
     rho = M["approval_lags"]["python_crosscheck"]["spearman_dailymed_vs_ema_rev_rho"]
-    axD.text(0.05, 0.93, f"Spearman ρ = {rho:.2f}\nP < 0.0001 (n = 24)",
-             transform=axD.transAxes, fontsize=6.4, fontweight="bold", va="top", ha="left",
-             bbox=dict(boxstyle="round,pad=0.20", fc="#F8FAFC", ec="#CBD5E1", lw=0.55))
+    rvs = M["safety_labeling_and_transpacific"]["label_revision_velocity_sensitivity"]
+    p_adj = rvs["partial_spearman_adj_us_age"]["p"]
+    p_rate = rvs["annualized_rate_spearman_p"]
+    axD.text(0.97, 0.05,
+             f"Raw ρ = {rho:.2f} (P < 0.0001; n = 24)\n"
+             f"Age-adj. partial ρ = {rvs['partial_spearman_adj_us_age']['rho']:.2f} (P = {p_adj:.3f})\n"
+             f"Versions/yr ρ = {rvs['annualized_rate_spearman_rho']:.2f} (P = {p_rate:.2f})",
+             transform=axD.transAxes, fontsize=5.7, fontweight="bold", va="bottom", ha="right",
+             bbox=dict(boxstyle="round,pad=0.22", fc="#F8FAFC", ec="#CBD5E1", lw=0.55))
     axD.set_xlim(0, 108)
     axD.set_ylim(0, 82)
     axD.set_xlabel("US DailyMed v2 SPL Versions (n)", fontsize=7.0, fontweight="bold")
@@ -878,8 +899,9 @@ def main():
     df_d = pd.read_csv(RES_DIR / "b20_dated_label_divergence_26nmes.csv")
     df_p = pd.read_csv(RES_DIR / "b20_ctgov_postmarketing_studies.csv")
 
-    # Remove stale Figure_4.pdf & Figure_5.pdf from BOTH _WORK/04_figures and SUBMISSION/
-    for d in (SUB_FIG_DIR, FIG_DIR):
+    # Remove stale Figure_4.pdf & Figure_5.pdf if present
+    clean_dirs = [FIG_DIR] + ([SUB_FIG_DIR] if SUB_FIG_DIR is not None else [])
+    for d in clean_dirs:
         for stale in ("Figure_4.pdf", "Figure_5.pdf"):
             sp = d / stale
             if sp.exists():
@@ -889,13 +911,13 @@ def main():
         if sp.exists():
             sp.unlink()
 
-    print("Rebuilding v3.3 ESMO Open Pure Vector PDF Figures (100% dynamic, ZERO gridlines)...")
+    print("Generating pure vector PDF figures from results/...")
     build_figure_1(M, df_m)
     build_figure_2(M, df_d)
     build_figure_3(M, df_p)
     build_figure_s1(M, df_p)
     build_figure_s2(M, df_m)
-    print("ALL 5 v3.3 VECTOR FIGURES GENERATED CLEANLY!")
+    print("All 5 vector figures generated cleanly.")
 
 
 if __name__ == "__main__":

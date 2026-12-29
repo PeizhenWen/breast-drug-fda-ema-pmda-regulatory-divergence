@@ -1,32 +1,32 @@
 {
-  "total_files": 15,
+  "total_files": 17,
   "code_files": 5,
-  "results_files": 10,
+  "results_files": 12,
   "files": [
     {
       "path": "code/01_download_full_data.py",
-      "bytes": 21958,
-      "sha256": "9f081e5ae23974841b0d6069a88c734e41a2d70124ec52b4a3d281229b9de6d2"
+      "bytes": 21979,
+      "sha256": "a93708ce18e1bdf478ad4b05dbf8f228b22a1e4d4bcc2f0e4135840df4479e69"
     },
     {
       "path": "code/01b_refetch_ctgov_v2_paginated.py",
-      "bytes": 8653,
-      "sha256": "648b4a196e90256a5966cbb61330a9835b222a56a75ef17295619dc7a8ca2298"
+      "bytes": 8673,
+      "sha256": "dcea902d9e82cca32e41f7e494299ad030425333f64291c72efcd46a99b35cb9"
     },
     {
       "path": "code/02_analyze_b20.py",
-      "bytes": 105555,
-      "sha256": "a8ef72adb3914d6a7f4a8b5e7b5e4feaa8227068b664be53bd0e03e55f306576"
+      "bytes": 111728,
+      "sha256": "f18e56e8e224f58a3b4c3d8fcddc55b1faf104073229eeb8a89944712c461cde"
     },
     {
       "path": "code/02b_r_b20_surv_cmprsk.R",
-      "bytes": 40462,
-      "sha256": "e9aad05abd0411de75d7b273ace5e5a5584be00e722e2fb8a02c7bda9a779eba"
+      "bytes": 56537,
+      "sha256": "936b435555246436e09d68312270301620cd2e8982269b32cb51e4f91aadb899"
     },
     {
       "path": "code/04_make_figures.py",
-      "bytes": 48284,
-      "sha256": "5f2f1f7f8fdb895a4e40766fdf381c70976df1617cec1261313d702db109dc1a"
+      "bytes": 50516,
+      "sha256": "84444cb16c314252affb7cf28dc3f4b1f3e1993574965cdc36b39dbedac08318"
     },
     {
       "path": "results/b20_biomarker_discordance_26nmes.csv",
@@ -40,8 +40,8 @@
     },
     {
       "path": "results/b20_dated_label_divergence_26nmes.csv",
-      "bytes": 13027,
-      "sha256": "4586f1391b8d4538b23f6c8e2855f4484fb4545a4094fec8835233cdfabcde22"
+      "bytes": 15183,
+      "sha256": "4979b3d21730c057426247e6ac6a3cd41dfcd388d7a39a7c2035d774320ccf95"
     },
     {
       "path": "results/b20_fda_approval_letter_pmr_pmc_26nmes.csv",
@@ -65,18 +65,28 @@
     },
     {
       "path": "results/ema_smpc_24_parsed.json",
-      "bytes": 107962,
-      "sha256": "3f5a8f3e35aae9f9ed4c9f9ffc39f91b5945246d024e624cd7f2dfca17b004cb"
+      "bytes": 107961,
+      "sha256": "02017bb933fca3ae795d0b5eda8b0e2ab89a47743b1660e5d238be5500f30fb1"
     },
     {
       "path": "results/master_results.json",
-      "bytes": 194434,
-      "sha256": "b4fd45b5a8402f20119d1908c9ae706fc6104e53fa282e08e15dfdde860b695e"
+      "bytes": 260725,
+      "sha256": "c3a4929bf0c4df6b07adbefdf026c8fc93ea141d34d90a830e00721b1811b1f1"
+    },
+    {
+      "path": "results/openfda_spl_generic_clusters.json",
+      "bytes": 8171,
+      "sha256": "52460cff05cc79cc5ffe1f37c2abc596f3df87dd9740e982096548c25392cd74"
+    },
+    {
+      "path": "results/openfda_spl_per_nme_26.json",
+      "bytes": 3001,
+      "sha256": "0796fe19c7a0a4afaa2b0a0279c5f0bbed4ce415ebd0b42e99542a5bad25b5b5"
     },
     {
       "path": "results/r_b20_exact_stats.json",
-      "bytes": 65859,
-      "sha256": "f0c4964046b8b6b554328889e1e569255a51bbc0012e6233c178b62066b80622"
+      "bytes": 122561,
+      "sha256": "35a29732a155cfb66af1470ce22ef0c1fa0690d19a48d0708d8fb8327770cc0d"
     }
   ]
 }

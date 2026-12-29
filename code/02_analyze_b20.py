@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Article 41 (B20) — v3.2 Sovereign Multi-Regulatory Analysis Engine (Option A: npj Breast Cancer)
-Executes the complete v3.2 surgical scientific & statistical rebuild:
-  1. [G1-08] Dated-Approval Historical Label Audit (b20_dated_label_divergence_26nmes.csv):
+Breast Cancer Tri-Agency Regulatory Audit — Multi-Regulatory Analysis Engine
+Executes the complete surgical scientific & statistical rebuild:
+  1. Dated-Approval Historical Label Audit (b20_dated_label_divergence_26nmes.csv):
      Explicitly separates Market Absence / Non-Authorization / Revocation from Verified True
      Dated Label-Clause Divergence among concurrently authorized agencies (Tier B1: 12/24 [50.0%]
      persistent synchronous eligibility/biomarker/prior-line clause divergence; Tier B2: 7/24
@@ -27,8 +27,8 @@ Executes the complete v3.2 surgical scientific & statistical rebuild:
        32 statutory PMRs [6 AA Subpart H/E, 24 FDAAA 505(o)(3), 2 PREA 505B], 50 clinical PMCs
        [39 Sec 506B + 11 pre-FDAAA legacy], and 56 non-506B/CMC PMCs), cleanly proving why
        registered CT.gov studies must NEVER be equated with statutory FDA PMRs.
-  5. Freezes strict RFC-8259 _WORK/03_results/master_results.json (allow_nan=False) and emits
-     _WORK/stats_ledger.json for 100% end-to-end numerical parity auditing.
+  5. Freezes strict RFC-8259 results/master_results.json (allow_nan=False) and emits
+     results/stats_ledger.json for 100% end-to-end numerical parity auditing.
 """
 
 import csv
@@ -48,21 +48,22 @@ import pdfplumber
 from bs4 import BeautifulSoup
 from scipy import stats
 
-BASE_DIR = Path(str(Path(__file__).resolve().parents[1]))
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
+import shutil, sys
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = REPO_ROOT / "raw_data"
 PRIM_DIR = RAW_DIR / "primary"
 VAL_DIR = RAW_DIR / "validation"
 SMPC_DIR = VAL_DIR / "ema_smpc_pdfs"
-RES_DIR = BASE_DIR / "_WORK" / "03_results"
-CODE_DIR = BASE_DIR / "_WORK" / "02_code"
-VER_DIR = BASE_DIR / "_WORK" / "06_verification"
-ADD_DIR = BASE_DIR / "_WORK" / "v32_rebuild" / "sovereign_v32_addenda"
+RES_DIR = REPO_ROOT / "results"
+CODE_DIR = REPO_ROOT / "code"
+VER_DIR = REPO_ROOT / "environment"
+ADD_DIR = REPO_ROOT / "results"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 
 CENSOR_DATE = date(2026, 12, 13)       # Exact harvest / FDA & EMA Excel snapshot lock date
 PMDA_CENSOR_DATE = date(2026, 2, 19)   # Exact final approval date in PMDA English Approved New Drugs PDF (Apr 2004 - Feb 2026)
 
-# Complete 2005-2026 26-NME Census Metadata (immutable regulatory anchors verified against sovereign archives)
+# Complete 2005-2026 26-NME Census Metadata (immutable regulatory anchors verified against archives)
 COHORT_26 = [
     ("paclitaxel protein-bound", "ABRAXANE", "Abraxane", "Cytotoxic/Taxane", "Small-Molecule/Chemo", "Regular", 1, "2005-01-07", "2008-01-11", None, ["celgene", "abraxis", "bristol", "taiho"]),
     ("lapatinib", "TYKERB", "Tyverb", "HER2 TKI", "Small-Molecule/Targeted", "Regular", 1, "2007-03-13", "2008-06-10", None, ["glaxo", "gsk", "novartis"]),
@@ -152,7 +153,7 @@ PMDA_REV_RULES = {
 
 # Verified 26-Letter Initial FDA Breast-Cancer Approval-Letter Statutory PMR/PMC Census
 # Every single entry audited directly against archived official FDA approval letter PDFs in
-# _WORK/v32_rebuild/sovereign_v32_addenda/fda_approval_letters/ (incl. visual page-image audit of Kadcyla pp. 5-10)
+# raw_data/fda_approval_letters/ (incl. visual page-image audit of Kadcyla pp. 5-10)
 # Columns: (aa_pmr, safety_505o_pmr, prea_pmr, pmc_506b_clin, legacy_clin_pmc, non506b_cmc_pmc, anchor_ids, notes)
 FDA_APPROVAL_LETTER_PMR_PMC = {
     "ABRAXANE":  (0, 0, 0, 0, 2, 0, "Items 1-2 (2005-01-07)", "Pre-FDAAA clinical PMCs: CA012-0 OS & hepatic impairment PK; PREA waived."),
@@ -343,7 +344,7 @@ def parse_ema_excel_and_smpcs():
 
 def build_dated_label_divergence_matrix(master_rows, ema_by_name):
     """
-    [G1-08] Dated-Approval Historical & Active Label Divergence Matrix across all 26 NMEs.
+    Dated-Approval Historical & Active Label Divergence Matrix across all 26 NMEs.
     Rigorously separates:
       - Market Absence / Non-Authorization (EMA unapproved n=2; PMDA drug loss n=7)
       - Tier B1: Verified Persistent Synchronous Eligibility/Biomarker/Prior-Line Clause Divergence
@@ -351,7 +352,7 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
       - Tier B2: Dated Supplemental Indication / Combination Expansion Divergence as of Dec 13, 2026 (n=7/24)
       - Tier B3: Post-Authorization FDA Revocation/Withdrawal with EU/Japan Retention (n=2/24)
       - Concordant among all authorizing agencies (n=3: PERJETA, KADCYLA, KISQALI [excl. Japan loss])
-    Every single clause is anchored to verbatim sovereign FDA SPL/USPI, EMA SmPC 4.1, and PMDA PDF dates!
+    Every single clause is anchored to verbatim FDA SPL/USPI, EMA SmPC 4.1, and PMDA PDF dates!
     """
     # Tuple fields:
     # (divergence_tier, tier_b1_sync, tier_b2_suppl, tier_b3_revok, biomarker_or_receptor_clause,
@@ -490,6 +491,36 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
         ),
     }
 
+    # Explicit clause-level directional matrix separating Tier B1 core-clause direction vs Tier B2 supplemental direction
+    DIRECTION_DETAIL = {
+        "ABRAXANE":  ("EMA>FDA (core 1L anthracycline gate)", "None"),
+        "TYKERB":    ("FDA>EMA (core partner/AI scope)", "None"),
+        "IXEMPRA":   ("Not applicable (EU/JP absent)", "Not applicable (EU/JP absent)"),
+        "AVASTIN":   ("US Withdrawn (EU/JP retained)", "Not applicable (US withdrawn)"),
+        "HALAVEN":   ("FDA>EMA (core >=2 vs >=1 prior lines)", "None"),
+        "PERJETA":   ("Concordant (FDA=EMA=PMDA)", "Concordant"),
+        "AFINITOR":  ("EMA>FDA (core visceral-disease gate)", "None"),
+        "KADCYLA":   ("Concordant (FDA=EMA=PMDA)", "Concordant"),
+        "IBRANCE":   ("EMA>FDA (core sex wording: women vs adults)", "EMA> & PMDA> vs FDA (2025 PIK3CA combo; 2026 HER2+ PATINA [JP uneval.])"),
+        "KISQALI":   ("EMA>FDA (core MBC sex wording; JP unauth.)", "None (JP unauth.)"),
+        "NERLYNX":   ("EMA>FDA (core HR+ EBC gate & MBC omission; JP unauth.)", "None (JP unauth.)"),
+        "VERZENIO":  ("EMA>FDA (core monotherapy omission & sex wording)", "EMA>FDA (Sep 2026 ESR1m imlunestrant combo; JP uneval.)"),
+        "LYNPARZA":  ("EMA>FDA (core anthracycline+taxane mandate)", "None"),
+        "TALZENNA":  ("EMA>FDA (core prior chemo/ET mandate)", "None"),
+        "TECENTRIQ": ("US Withdrawn (EU/JP retained)", "Not applicable (US withdrawn)"),
+        "PIQRAY":    ("EMA>FDA (core menopausal gate; JP unauth.)", "None (JP unauth.)"),
+        "ENHERTU":   ("EMA>FDA (core HER2-low/ultralow ET-unsuitable gate)", "EMA>FDA (Apr-May 2026 HER2+ EBC expansion; JP uneval.)"),
+        "TUKYSA":    ("EMA>FDA (core >=2 vs >=1 prior anti-HER2)", "EMA>FDA (Oct 2026 1L HER2+ maintenance; JP uneval.)"),
+        "TRODELVY":  ("Concordant FDA=EMA", "PMDA>FDA/EMA (JP TNBC-only through Feb 2026; omits HR+/HER2-)"),
+        "KEYTRUDA":  ("Concordant core TNBC chemo", "EMA>FDA (partner SmPC lag for 1L TNBC + sacituzumab; JP uneval.)"),
+        "MARGENZA":  ("Not applicable (EU/JP absent)", "Not applicable (EU/JP absent)"),
+        "ORSERDU":   ("EMA>FDA (core mandatory prior CDK4/6i; JP unauth.)", "None (JP unauth.)"),
+        "TRUQAP":    ("EMA>FDA & PMDA (core ER+ vs HR+)", "None"),
+        "ITOVEBI":   ("EMA>FDA (core ER+ & <=12-mo ET/CDK4/6i gates; JP unauth.)", "None (JP unauth.)"),
+        "DATROWAY":  ("Concordant core HR+/HER2- MBC", "EMA>FDA (2026 TNBC explicit 1L modifier; JP uneval.)"),
+        "INLURIYO":  ("PMDA broader HR+ vs FDA/EMA ER+ (initial mono)", "EMA>FDA (Sep 2026 abemaciclib combo; JP uneval.)"),
+    }
+
     rows = []
     for r in master_rows:
         brand = r["brand"]
@@ -497,6 +528,7 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
         ec_dec_d = parse_ymd(ema_rec.get("European Commission decision date")) if ema_rec else None
         fda_spl_d = parse_ymd(r["fda_spl_effective_time"])
         (tier, b1, b2, b3, bio, line, gate, ema_mr, fda_mr, pmda_mr, hist_res, domain, anchor) = DATED_AUDIT[brand]
+        b1_dir, b2_dir = DIRECTION_DETAIL[brand]
         mkt_abs_ema = int(r["ema_authorized"] == 0)
         mkt_abs_pmda = int(r["pmda_authorized"] == 0)
         any_mkt_abs_or_rev = int(mkt_abs_ema or mkt_abs_pmda or r["fda_bc_revoked"] == 1)
@@ -529,6 +561,8 @@ def build_dated_label_divergence_matrix(master_rows, ema_by_name):
             "ema_more_restrictive": "" if ema_mr is None else ema_mr,
             "fda_more_restrictive": "" if fda_mr is None else fda_mr,
             "pmda_more_restrictive": "" if (pmda_mr is None or r["pmda_authorized"] == 0) else pmda_mr,
+            "b1_core_direction": b1_dir,
+            "b2_suppl_direction": b2_dir,
             "historical_resolved_split_flag": hist_res,
             "clause_domain": domain,
             "verbatim_dated_anchor": anchor,
@@ -839,7 +873,7 @@ def build_ctgov_postmarketing_ledger_strict(master_map):
 
 def main():
     print("=" * 78)
-    print("ARTICLE 41 (B20) — v3.3 SOVEREIGN PYTHON + R 4.5.3 ANALYSIS ENGINE")
+    print("BREAST CANCER TRI-AGENCY REGULATORY AUDIT — PYTHON + R 4.5.3 ANALYSIS ENGINE")
     print("=" * 78)
 
     with gzip.open(PRIM_DIR / "openfda_drugsfda_26nmes.json.gz", "rt", encoding="utf-8") as f:
@@ -999,7 +1033,7 @@ def main():
         for r in master_rows:
             w.writerow({k: r[k] for k in master_fields})
 
-    print("[4/7] Building [G1-08] Dated Label-Divergence Matrix (b20_dated_label_divergence_26nmes.csv)...", flush=True)
+    print("[4/7] Building Dated Label-Divergence Matrix (b20_dated_label_divergence_26nmes.csv)...", flush=True)
     dated_div_rows = build_dated_label_divergence_matrix(master_rows, ema_by_name)
     with open(RES_DIR / "b20_dated_label_divergence_26nmes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(dated_div_rows[0].keys()))
@@ -1047,10 +1081,10 @@ def main():
         w.writeheader()
         w.writerows(pmda_revs)
 
-    print("[7/7] Executing R 4.5.3 v3.2 statistical cross-verification engine...", flush=True)
+    print("[7/7] Executing R 4.5.3 statistical cross-verification engine...", flush=True)
     env = os.environ.copy()
-    env["R_LIBS_USER"] = "."
-    r_cmd = ["/opt/homebrew/bin/Rscript", str(CODE_DIR / "02b_r_b20_surv_cmprsk.R"), str(RES_DIR), str(VER_DIR), str(ADD_DIR)]
+    rscript_bin = shutil.which("Rscript") or "Rscript"
+    r_cmd = [rscript_bin, str(CODE_DIR / "02b_r_b20_surv_cmprsk.R"), str(RES_DIR), str(VER_DIR), str(ADD_DIR)]
     res_r = subprocess.run(r_cmd, env=env, capture_output=True, text=True, check=True)
     print("    R stdout:", res_r.stdout.strip())
     r_stats = json.loads((RES_DIR / "r_b20_exact_stats.json").read_text(encoding="utf-8"))
@@ -1113,7 +1147,7 @@ def main():
             "toxicity": "Interstitial lung disease / class precaution (two 2019 PMDA notices; exploratory)",
             "pmda_date": "2019-02-12",
             "pmda_alt_date": "2019-07-09",
-            "pmda_id": "FY2018 (2019-02-12, -209 d) & FY2019 (2019-07-09, PMDSI No. 365, -62 d)",
+            "pmda_id": "FY2018 (2019-02-12, +209 d) & FY2019 (2019-07-09, PMDSI No. 365, +62 d)",
             "fda_date": "2019-09-09",
             "fda_id": "NDA207103 SUPPL-12 (Labeling AP; also SUPPL-10 2019-02-19)",
             "fda_comm_date": "2019-09-13",
@@ -1123,7 +1157,7 @@ def main():
             "pmda_alt_lead_vs_fda_days": (date(2019, 9, 9) - date(2019, 7, 9)).days,
             "pmda_lead_vs_fda_comm_days": (date(2019, 9, 13) - date(2019, 2, 12)).days,
             "pmda_lead_vs_mhra_days": (date(2021, 6, 17) - date(2019, 2, 12)).days,
-            "source_anchor": "PMDA FY2018 (Feb 12, 2019, -209 d) & FY2019 (Jul 9, 2019, PMDSI No. 365, -62 d) Revisions of PRECAUTIONS vs FDA NDA207103 SUPPL-12 Labeling AP (Sep 9, 2019) vs UK MHRA DSU (Jun 17, 2021); Japanese PDF full texts not parsed in English index.",
+            "source_anchor": "PMDA FY2018 (Feb 12, 2019, +209 d) & FY2019 (Jul 9, 2019, PMDSI No. 365, +62 d) Revisions of PRECAUTIONS vs FDA NDA207103 SUPPL-12 Labeling AP (Sep 9, 2019) vs UK MHRA DSU (Jun 17, 2021); Japanese PDF full texts not parsed in English index.",
         },
         {
             "drug": "Tucatinib (Tukysa)",
@@ -1194,7 +1228,7 @@ def main():
             "results_posting_pct": round(100.0 * el["has_results"].mean(), 1) if len(el) > 0 else None,
         }
 
-    # Build 16-Specification Multiverse Matrix (M01-M16) using v3.2 exact untruncated & strict-date models
+    # Build 16-Specification Multiverse Matrix (M01-M16) using exact untruncated & strict-date models
     sl_r = r_stats["signed_paired_lags"]
     pmr_r = r_stats["pmr_competing_risk_strict"]
     cx_r = r_stats["cox_labeling_vs_cmc"]
@@ -1320,8 +1354,8 @@ def main():
     }
 
     master_json = {
-        "study_id": "Article_41_B20_v33_ESMO_Open",
-        "version": "v3.3",
+        "study_id": "breast_cancer_tri_agency_audit_2026",
+        "version": "2026.12",
         "target_journal": "ESMO Open",
         "title": "Regulatory divergence in breast cancer drug approvals, prescribing eligibility, safety labeling, and postmarketing studies across the FDA, EMA, and PMDA",
         "censor_date": CENSOR_DATE.isoformat(),
@@ -1394,7 +1428,10 @@ def main():
             "n_tier_b2_total_flagged": n_tier_b2_total,
             "n_tier_b1_and_b2_overlap": n_tier_b1_and_b2,
             "n_tier_b2_supplemental_expansion_only": n_tier_b2_only,
+            "n_tier_b2_only_fda_ema_22": int(((df_d["ema_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0) & (df_d["tier_b1_synchronous_clause"] == 0) & (df_d["tier_b2_supplemental_split"] == 1) & ((df_d["ema_more_restrictive"] == 1) | (df_d["fda_more_restrictive"] == 1))).sum()),
+            "tier_b2_only_fda_ema_brands": list(df_d[(df_d["ema_authorized"] == 1) & (df_d["fda_bc_revoked"] == 0) & (df_d["tier_b1_synchronous_clause"] == 0) & (df_d["tier_b2_supplemental_split"] == 1) & ((df_d["ema_more_restrictive"] == 1) | (df_d["fda_more_restrictive"] == 1))]["brand"]),
             "tier_b2_only_brands": list(df_d[(df_d["tier_b2_supplemental_split"] == 1) & (df_d["tier_b1_synchronous_clause"] == 0)]["brand"]),
+            "tier_b1_and_b2_dual_brands": list(df_d[(df_d["tier_b2_supplemental_split"] == 1) & (df_d["tier_b1_synchronous_clause"] == 1)]["brand"]),
             "tier_b2_all_brands": list(df_d[df_d["tier_b2_supplemental_split"] == 1]["brand"]),
             "n_tier_b3_revocation_retention": n_tier_b3,
             "tier_b3_brands": list(df_d[df_d["tier_b3_revocation_retention"] == 1]["brand"]),
@@ -1438,6 +1475,7 @@ def main():
             "dailymed_ema24_coauth_spl_versions": int(df_m[df_m["ema_authorized"] == 1]["dailymed_n_versions"].sum()),
             "dailymed_versions_per_drug": iqr_summary(df_m["dailymed_n_versions"].tolist()),
             "ema_smpc_revisions_per_drug": iqr_summary(df_m[df_m["ema_authorized"] == 1]["ema_revision_num"].tolist()),
+            "label_revision_velocity_sensitivity": r_stats["label_revision_velocity_sensitivity"],
             "pmda_precautions_total_revisions": len(pmda_revs),
             "pmda_precautions_unique_drugs": len(pmda_rev_by_brand),
             "uk_mhra_dsu_total_archived": len(mhra_dsu),
@@ -1475,12 +1513,12 @@ def main():
     with open(RES_DIR / "master_results.json", "w", encoding="utf-8") as f:
         json.dump(master_json, f, indent=2, allow_nan=False)
 
-    # Emit _WORK/stats_ledger.json (authoritative single-truth numerical ledger for parity checking!)
+    # Emit results/stats_ledger.json (authoritative single-truth numerical ledger for parity checking!)
     spl_b = r_stats["spl_cluster_bootstrap"]
     cfr = r_stats["pmr_competing_risk_strict"]["cfr42_transparency"]
     stats_ledger = {
-        "paper_id": "A41",
-        "version": "v3.3",
+        "study": "breast_cancer_tri_agency_audit",
+        "version": "2026.12",
         "target_journal": "ESMO Open",
         "censor_date": CENSOR_DATE.isoformat(),
         "anti_patterns_eliminated": {
@@ -1614,18 +1652,18 @@ def main():
             "cfr42_true_cd_clock_timely_pct": r_stats["pmr_competing_risk_strict"]["cfr42_transparency_true_cd_clock"]["rate_timely_le365_all_pct"],
         },
     }
-    (BASE_DIR / "_WORK" / "stats_ledger.json").write_text(json.dumps(stats_ledger, indent=2, allow_nan=False), encoding="utf-8")
+    (RES_DIR / "stats_ledger.json").write_text(json.dumps(stats_ledger, indent=2, allow_nan=False), encoding="utf-8")
 
     # Lock Python requirements
     pip_out = subprocess.run(
-        [".", "-m", "pip", "freeze"],
+        [sys.executable, "-m", "pip", "freeze"],
         capture_output=True, text=True, check=True
     ).stdout
     (RES_DIR / "python_requirements.lock").write_text(pip_out, encoding="utf-8")
     (VER_DIR / "python_requirements.lock").write_text(pip_out, encoding="utf-8")
 
     print("\n" + "=" * 78)
-    print("VERIFIED v3.3 MASTER STATISTICAL SUMMARY (100% ZERO ANTI-PATTERNS)")
+    print("VERIFIED MASTER STATISTICAL SUMMARY (100% ZERO ANTI-PATTERNS)")
     print("=" * 78)
     print(json.dumps(stats_ledger["headline_metrics"], indent=2))
     print("=" * 78)

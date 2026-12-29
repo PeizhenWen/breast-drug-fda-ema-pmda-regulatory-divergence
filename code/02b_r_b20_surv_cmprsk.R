@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Article 41 (B20) — v3.2 Final (Post-Lock-4 Arbitration) R 4.5.3 Statistical Verification Engine
-# Enforces all v3.2 frozen methodological standards & Route C Lock-4 arbitration upgrades:
+# Breast Cancer Tri-Agency Regulatory Audit — Reproducible R 4.5.3 Statistical Verification Engine
+# Enforces all frozen methodological standards:
 #   1. ZERO pmax(+0.5d) truncation of negative approval lags; exact Walsh/Wilcoxon Hodges-Lehmann
 #      estimates when tie-free; agency-specific administrative censoring cutoffs:
 #      EMA = 2026-12-13, PMDA = 2026-02-19 (exact termination of PMDA English Approved New Drugs PDF).
@@ -8,7 +8,7 @@
 #      for Boxed Warnings: 26 cohort originator NMEs vs 53 strictly non-overlapping non-cohort
 #      breast-cancer generic/legacy substance clusters (explicitly disclosing 426/914 = 46.6%
 #      openFDA top-100 generic-facet coverage and within-26 copy-weighted rate 25/82 = 30.49%).
-#   3. [G1-08] Active FDA-EMA co-authorized (n = 22) vs ever-authorized (n = 24) denominator
+#   3. Active FDA-EMA co-authorized (n = 22) vs ever-authorized (n = 24) denominator
 #      separation with exact McNemar directional restrictiveness tests + core-biomarker/line sensitivity.
 #   4. Strict-date purified postmarketing competing-risk audit (cmprsk::cuminc & crr) excluding
 #      verified non-breast/oral-paclitaxel contaminants, 14 uninitiated WITHDRAWN trials, and 1
@@ -28,9 +28,9 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-res_dir <- if (length(args) >= 1) args[1] else "_WORK/03_results"
-ver_dir <- if (length(args) >= 2) args[2] else "_WORK/06_verification"
-add_dir <- if (length(args) >= 3) args[3] else "_WORK/v32_rebuild/sovereign_v32_addenda"
+res_dir <- if (length(args) >= 1) args[1] else "results"
+ver_dir <- if (length(args) >= 2) args[2] else "environment"
+add_dir <- if (length(args) >= 3) args[3] else res_dir
 
 df   <- read.csv(file.path(res_dir, "b20_master_26nmes.csv"), stringsAsFactors = FALSE)
 pmr  <- read.csv(file.path(res_dir, "b20_ctgov_postmarketing_studies.csv"), stringsAsFactors = FALSE)
@@ -243,8 +243,8 @@ orig_bw_vec <- df$fda_has_bw
 n_orig_bw <- sum(orig_bw_vec)
 orig_wilson <- wilson_ci(n_orig_bw, nrow(df))
 
-per_nme_spl <- fromJSON(file.path(add_dir, "openfda_spl_per_nme_26_v32.json"))
-gen_clusters <- fromJSON(file.path(add_dir, "openfda_spl_generic_clusters_v32.json"))
+per_nme_spl <- fromJSON(file.path(add_dir, "openfda_spl_per_nme_26.json"))
+gen_clusters <- fromJSON(file.path(add_dir, "openfda_spl_generic_clusters.json"))
 
 per_nme_spl <- per_nme_spl[match(df$brand, per_nme_spl$brand), ]
 stopifnot(all(per_nme_spl$brand == df$brand))
@@ -292,15 +292,30 @@ obs_disjoint_bw  <- sum(disjoint_df$bw_count)
 obs_disjoint_rate <- obs_disjoint_bw / obs_disjoint_tot
 
 # Valid DISJOINT two-sample cluster bootstrap (26 originator cohort drugs vs 53 strictly non-cohort substance clusters)
+# Evaluates BOTH copy-weighted SPL prevalence (196/342) AND equal-weight / single-SPL-per-substance prevalence (29/53)
+disjoint_df$bw_rate <- disjoint_df$bw_count / disjoint_df$count
+disjoint_df$any_bw  <- ifelse(disjoint_df$bw_count > 0, 1L, 0L)
+obs_disjoint_eq_rate <- mean(disjoint_df$bw_rate)
+n_disjoint_any_bw <- sum(disjoint_df$any_bw)
+n_disjoint_mixed_bw <- sum(disjoint_df$bw_rate > 0 & disjoint_df$bw_rate < 1)
+
 boot_disjoint_rate <- numeric(B_boot)
 boot_disjoint_diff <- numeric(B_boot)
+boot_disjoint_eq_rate <- numeric(B_boot)
+boot_disjoint_eq_diff <- numeric(B_boot)
 for (b in seq_len(B_boot)) {
   jj <- sample.int(n_disjoint, n_disjoint, replace = TRUE)
   r_non <- sum(disjoint_df$bw_count[jj]) / sum(disjoint_df$count[jj])
+  r_non_eq <- mean(disjoint_df$bw_rate[jj])
   boot_disjoint_rate[b] <- r_non
   boot_disjoint_diff[b] <- r_non - boot_orig_rate[b]
+  boot_disjoint_eq_rate[b] <- r_non_eq
+  boot_disjoint_eq_diff[b] <- r_non_eq - boot_orig_rate[b]
 }
 p_disjoint_vs_orig <- min(1.0, 2 * min(mean(boot_disjoint_diff >= 0), mean(boot_disjoint_diff <= 0)))
+p_disjoint_eq_vs_orig <- min(1.0, 2 * min(mean(boot_disjoint_eq_diff >= 0), mean(boot_disjoint_eq_diff <= 0)))
+ft_single_spl_sub <- fisher.test(matrix(c(n_orig_bw, nrow(df) - n_orig_bw,
+                                          n_disjoint_any_bw, n_disjoint - n_disjoint_any_bw), nrow = 2, byrow = TRUE))
 
 raw_corpus_rate <- 547 / 914
 boot_raw_minus_orig <- raw_corpus_rate - boot_orig_rate
@@ -353,7 +368,63 @@ spl_cluster_bootstrap <- list(
     diff_ci_lo_pp = round(100 * as.numeric(quantile(boot_disjoint_diff, 0.025)), 2),
     diff_ci_hi_pp = round(100 * as.numeric(quantile(boot_disjoint_diff, 0.975)), 2),
     disjoint_two_sample_cluster_boot_p = round(p_disjoint_vs_orig, 4)
+  ),
+  disjoint_non_cohort_equal_weight_53 = list(
+    n_clusters_disjoint = as.integer(n_disjoint),
+    n_substances_with_bw = as.integer(n_disjoint_any_bw),
+    n_mixed_within_cluster = as.integer(n_disjoint_mixed_bw),
+    equal_weight_mean_pct = round(100 * obs_disjoint_eq_rate, 2),
+    single_spl_per_substance_pct = round(100 * n_disjoint_any_bw / n_disjoint, 2),
+    cluster_boot_ci_lo_pct = round(100 * as.numeric(quantile(boot_disjoint_eq_rate, 0.025)), 2),
+    cluster_boot_ci_hi_pct = round(100 * as.numeric(quantile(boot_disjoint_eq_rate, 0.975)), 2),
+    diff_vs_orig_pp = round(100 * (obs_disjoint_eq_rate - obs_orig_rate), 2),
+    diff_ci_lo_pp = round(100 * as.numeric(quantile(boot_disjoint_eq_diff, 0.025)), 2),
+    diff_ci_hi_pp = round(100 * as.numeric(quantile(boot_disjoint_eq_diff, 0.975)), 2),
+    two_sample_boot_p = round(p_disjoint_eq_vs_orig, 4),
+    exact_fisher_p = round(safe_num(ft_single_spl_sub$p.value), 4)
   )
+)
+
+# ==============================================================================
+# 2B. DAILYMED VS EMA SMPC REVISION VELOCITY (RAW, AGE-PARTIAL, & ANNUALIZED)
+# ==============================================================================
+d24_rev <- df[df$ema_authorized == 1, ]
+censor_dt_rev <- as.Date("2026-12-13")
+d24_rev$us_age_yr <- as.numeric(censor_dt_rev - as.Date(d24_rev$fda_orig_date)) / 365.25
+d24_rev$eu_age_yr <- as.numeric(censor_dt_rev - as.Date(d24_rev$ema_ma_date)) / 365.25
+d24_rev$us_ver_per_yr <- d24_rev$dailymed_n_versions / d24_rev$us_age_yr
+d24_rev$eu_rev_per_yr <- d24_rev$ema_revision_num / d24_rev$eu_age_yr
+
+sp_rev_raw  <- suppressWarnings(cor.test(d24_rev$dailymed_n_versions, d24_rev$ema_revision_num, method = "spearman", exact = FALSE))
+sp_rev_rate <- suppressWarnings(cor.test(d24_rev$us_ver_per_yr, d24_rev$eu_rev_per_yr, method = "spearman", exact = FALSE))
+
+# Partial Spearman correlation controlling for US initial approval age (k=1) and both US & EU approval ages (k=2)
+partial_spearman <- function(x, y, Z) {
+  rx <- rank(x); ry <- rank(y)
+  rZ <- apply(as.matrix(Z), 2, rank)
+  ex <- resid(lm(rx ~ rZ))
+  ey <- resid(lm(ry ~ rZ))
+  r  <- cor(ex, ey)
+  df_p <- length(x) - 2L - ncol(rZ)
+  t_val <- r * sqrt(df_p / max(1e-12, 1 - r^2))
+  p_val <- 2 * pt(-abs(t_val), df = df_p)
+  list(rho = round(as.numeric(r), 4), df = as.integer(df_p), p = safe_num(p_val))
+}
+ps_us_age   <- partial_spearman(d24_rev$dailymed_n_versions, d24_rev$ema_revision_num, d24_rev$us_age_yr)
+ps_both_age <- partial_spearman(d24_rev$dailymed_n_versions, d24_rev$ema_revision_num, cbind(d24_rev$us_age_yr, d24_rev$eu_age_yr))
+
+label_revision_velocity_sens <- list(
+  n_ema_coauth = as.integer(nrow(d24_rev)),
+  raw_spearman_rho = round(as.numeric(sp_rev_raw$estimate), 4),
+  raw_spearman_p = safe_num(sp_rev_raw$p.value),
+  partial_spearman_adj_us_age = ps_us_age,
+  partial_spearman_adj_us_eu_age = ps_both_age,
+  annualized_rate_spearman_rho = round(as.numeric(sp_rev_rate$estimate), 4),
+  annualized_rate_spearman_p = safe_num(sp_rev_rate$p.value),
+  median_us_versions_per_yr = round(median(d24_rev$us_ver_per_yr), 2),
+  iqr_us_versions_per_yr = round(as.numeric(quantile(d24_rev$us_ver_per_yr, c(0.25, 0.75))), 2),
+  median_eu_revisions_per_yr = round(median(d24_rev$eu_rev_per_yr), 2),
+  iqr_eu_revisions_per_yr = round(as.numeric(quantile(d24_rev$eu_rev_per_yr, c(0.25, 0.75))), 2)
 )
 
 # ==============================================================================
@@ -371,6 +442,7 @@ cox_lab_uni_acc <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_s
 cox_lab_uni_pri <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_priority, data = df)
 cox_lab_mv      <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_priority + is_modern + is_biologic, data = df)
 cox_lab_mv_acc  <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_accel + is_modern + is_biologic, data = df)
+cox_lab_mv_acc_era <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_accel + is_modern, data = df)
 cox_lab_reg     <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_priority + is_modern, data = df[df$is_accel == 0, ])
 cox_lab_bf      <- coxph(Surv(fda_time_to_first_lab_days / 365.25, fda_has_lab_suppl) ~ is_priority + is_modern, data = df[df$is_breast_first == 1, ])
 
@@ -392,7 +464,7 @@ cox_lab_vs_cmc_clust_bf <- coxph(Surv(time, event) ~ is_labeling, data = lab_cmc
 lr_strat_lab_cmc        <- survdiff(Surv(time, event) ~ is_labeling + strata(drug), data = lab_cmc_df)
 
 # ==============================================================================
-# 4. [G1-08] DATED LABEL-CLAUSE RESTRICTIVENESS SYMMETRY (ACTIVE n=22 vs EVER n=24)
+# 4. DATED LABEL-CLAUSE RESTRICTIVENESS SYMMETRY (ACTIVE n=22 vs EVER n=24)
 # ==============================================================================
 disc_active22 <- disc[disc$ema_authorized == 1 & disc$fda_bc_revoked == 0, ]
 disc_ever24   <- disc[disc$ema_authorized == 1, ]
@@ -516,7 +588,110 @@ crr_comp_pcd <- crr(ftime = pmr_pcd$pcd_sens_followup_years, fstatus = pmr_pcd$p
 cox_pmr_comp <- coxph(Surv(strict_followup_years, strict_cr_status == 1) ~ cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp, data = pmr_prim)
 cox_pmr_comp_clust <- coxph(Surv(strict_followup_years, strict_cr_status == 1) ~ cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp, data = pmr_prim, cluster = brand)
 cox_pmr_term <- coxph(Surv(strict_followup_years, strict_cr_status == 2) ~ cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp, data = pmr_prim)
-cox_pmr_term_clust <- coxph(Surv(strict_followup_years, strict_cr_status == 2) ~ cat_confirmatory + cat_safety + cat_pk + is_accel + is_modern_study + is_originator_sp, data = pmr_prim, cluster = brand)
+cox_pmr_term_clust <- coxph(Surv(strict_followup_years, strict_cr_status == 2) ~ cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp, data = pmr_prim, cluster = brand)
+
+# 2,000-Replicate Whole-Drug-Cluster Bootstrap for Fine-Gray Competing Risks (failcode = 1)
+# Accounts for within-drug trial correlation (top 8 drugs = 62.1% of trials)
+unique_brands <- sort(unique(pmr_prim$brand))
+n_drug_clusters <- length(unique_brands)
+brand_rows <- split(seq_len(nrow(pmr_prim)), pmr_prim$brand)
+B_fg <- 2000L
+set.seed(20261229)
+fg_boot_mat <- matrix(NA_real_, nrow = B_fg, ncol = length(cov_cols_comp))
+colnames(fg_boot_mat) <- cov_cols_comp
+for (b in seq_len(B_fg)) {
+  samp_b <- sample(unique_brands, n_drug_clusters, replace = TRUE)
+  idx_b  <- unlist(brand_rows[samp_b], use.names = FALSE)
+  db     <- pmr_prim[idx_b, ]
+  # Require variation in every covariate and at least 1 event per domain indicator
+  X_b <- as.matrix(db[, cov_cols_comp])
+  if (any(colSums(X_b == 1) == 0) || any(colSums(X_b[db$strict_cr_status == 1, , drop = FALSE] == 1) == 0)) next
+  fit_b <- tryCatch(
+    suppressWarnings(crr(ftime = db$strict_followup_years, fstatus = db$strict_cr_status,
+                         cov1 = X_b, failcode = 1, cencode = 0)),
+    error = function(e) NULL
+  )
+  if (!is.null(fit_b) && isTRUE(fit_b$converged) && all(is.finite(fit_b$coef)) && all(abs(fit_b$coef) < 15)) {
+    fg_boot_mat[b, ] <- fit_b$coef
+  }
+}
+valid_b <- complete.cases(fg_boot_mat)
+fg_boot_valid <- fg_boot_mat[valid_b, , drop = FALSE]
+n_fg_boot_converged <- nrow(fg_boot_valid)
+
+summarize_fg_boot <- function(point_coefs, boot_mat, n_conv, n_clust) {
+  terms_out <- list()
+  for (cn in names(point_coefs)) {
+    bvec <- boot_mat[, cn]
+    b_se <- sd(bvec)
+    pt_b <- as.numeric(point_coefs[cn])
+    terms_out[[cn]] <- list(
+      shr = safe_num(exp(pt_b)),
+      boot_ci_lo = safe_num(exp(as.numeric(quantile(bvec, 0.025)))),
+      boot_ci_hi = safe_num(exp(as.numeric(quantile(bvec, 0.975)))),
+      boot_se_log = safe_num(b_se),
+      boot_wald_p = safe_num(2 * pnorm(-abs(pt_b / b_se))),
+      boot_pct_p = safe_num(min(1.0, 2 * min(mean(bvec >= 0), mean(bvec <= 0))))
+    )
+  }
+  list(
+    n_replicates_requested = as.integer(B_fg),
+    n_replicates_converged = as.integer(n_conv),
+    n_drug_clusters = as.integer(n_clust),
+    seed = 20261229L,
+    terms = terms_out
+  )
+}
+
+fg_boot_summary <- summarize_fg_boot(crr_comp$coef, fg_boot_valid, n_fg_boot_converged, n_drug_clusters)
+
+# Exact algebraic transform of the SAME 2,000 drug-cluster bootstrap replicates to Confirmatory Phase III reference:
+# log_sHR(k vs Ph3) = beta_k - beta_confirmatory; log_sHR(Ph12 vs Ph3) = -beta_confirmatory
+fg_boot_ref_ph3_mat <- cbind(
+  cat_ph12   = -fg_boot_valid[, "cat_confirmatory"],
+  cat_safety =  fg_boot_valid[, "cat_safety"] - fg_boot_valid[, "cat_confirmatory"],
+  cat_pk     =  fg_boot_valid[, "cat_pk"]     - fg_boot_valid[, "cat_confirmatory"],
+  cat_asian  =  fg_boot_valid[, "cat_asian"]  - fg_boot_valid[, "cat_confirmatory"],
+  is_accel   =  fg_boot_valid[, "is_accel"],
+  is_modern_study  = fg_boot_valid[, "is_modern_study"],
+  is_originator_sp = fg_boot_valid[, "is_originator_sp"]
+)
+pt_ref_ph3 <- c(
+  cat_ph12   = -crr_comp$coef["cat_confirmatory"],
+  cat_safety =  crr_comp$coef["cat_safety"] - crr_comp$coef["cat_confirmatory"],
+  cat_pk     =  crr_comp$coef["cat_pk"]     - crr_comp$coef["cat_confirmatory"],
+  cat_asian  =  crr_comp$coef["cat_asian"]  - crr_comp$coef["cat_confirmatory"],
+  is_accel   =  crr_comp$coef["is_accel"],
+  is_modern_study  = crr_comp$coef["is_modern_study"],
+  is_originator_sp = crr_comp$coef["is_originator_sp"]
+)
+names(pt_ref_ph3) <- colnames(fg_boot_ref_ph3_mat)
+fg_boot_ref_ph3_summary <- summarize_fg_boot(pt_ref_ph3, fg_boot_ref_ph3_mat, n_fg_boot_converged, n_drug_clusters)
+
+# Sensitivity C: Explicit Phase 4 Sensitivity (verify 16/16 primary Phase4_Safety_PV are explicit PHASE4 + reclassify 1 PHASE4 PK trial -> n=17)
+is_expl_ph4 <- grepl("PHASE4", as.character(pmr_prim$phases))
+n_ph4_pv_total <- sum(pmr_prim$study_category == "Phase4_Safety_PV")
+n_ph4_pv_expl  <- sum(pmr_prim$study_category == "Phase4_Safety_PV" & is_expl_ph4)
+pmr_expl_ph4 <- pmr_prim
+pmr_expl_ph4$study_category_expl <- ifelse(is_expl_ph4, "Explicit_Phase4", pmr_expl_ph4$study_category)
+pmr_expl_ph4$cat_safety_expl <- ifelse(pmr_expl_ph4$study_category_expl == "Explicit_Phase4", 1, 0)
+pmr_expl_ph4$cat_pk_expl     <- ifelse(pmr_expl_ph4$study_category_expl == "Clinical_Pharm_PK", 1, 0)
+ci_expl_ph4 <- cuminc(ftime = pmr_expl_ph4$strict_followup_years, fstatus = pmr_expl_ph4$strict_cr_status,
+                      group = pmr_expl_ph4$study_category_expl)
+crr_comp_expl_ph4 <- crr(
+  ftime = pmr_expl_ph4$strict_followup_years, fstatus = pmr_expl_ph4$strict_cr_status,
+  cov1 = as.matrix(pmr_expl_ph4[, c("cat_confirmatory", "cat_safety_expl", "cat_pk_expl", "cat_asian", "is_accel", "is_modern_study", "is_originator_sp")]),
+  failcode = 1, cencode = 0
+)
+sens_explicit_ph4 <- list(
+  primary_phase4_safety_total = as.integer(n_ph4_pv_total),
+  primary_phase4_safety_explicit_tag_n = as.integer(n_ph4_pv_expl),
+  all_explicit_phase4_n = as.integer(sum(is_expl_ph4)),
+  reclassified_from_pk_n = as.integer(sum(is_expl_ph4 & pmr_prim$study_category == "Clinical_Pharm_PK")),
+  cif_explicit_phase4_5yr_comp_pct = cif_at_t(ci_expl_ph4, c(5))$`Explicit_Phase4 1`$yr_5$pct,
+  cif_explicit_phase4_5yr_term_pct = cif_at_t(ci_expl_ph4, c(5))$`Explicit_Phase4 2`$yr_5$pct,
+  fine_gray_completed = extract_crr(crr_comp_expl_ph4)
+)
 
 # Direct Fine-Gray contrasts with Confirmatory Phase III as reference & Fine-Gray proportionality check (cov2 * log(t+0.1))
 X_pmr_mat <- as.matrix(pmr_prim[, cov_cols_comp])
@@ -578,10 +753,21 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
                                               sum(ext_us24$posted_le_365), nrow(ext_us24) - sum(ext_us24$posted_le_365)), nrow = 2, byrow = TRUE))
 
   sub_df$is_ph1_exempt <- ifelse(sub_df$phase_tier == "Phase1_FDAAA_Exempt", 1, 0)
+  # Explicitly exclude phase = Not Applicable (NCT04736576) from Phase 1 vs Phase 2-4 model (strict n = 207)
+  sub_df_ph <- sub_df[sub_df$phase_tier %in% c("Phase1_FDAAA_Exempt", "Phase2_4_FDAAA_Covered"), ]
   glm_all  <- glm(has_results ~ is_ph1_exempt + cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp,
-                  data = sub_df, family = binomial())
+                  data = sub_df_ph, family = binomial())
+  glm_all_incl_na <- glm(has_results ~ is_ph1_exempt + cat_confirmatory + cat_safety + cat_pk + cat_asian + is_accel + is_modern_study + is_originator_sp,
+                         data = sub_df, family = binomial())
   glm_ph24 <- glm(has_results ~ cat_confirmatory + cat_safety + cat_asian + is_accel + is_modern_study + is_originator_sp,
                   data = el_ph24, family = binomial())
+
+  # Parsimonious drug-clustered bivariable/low-df logistic regressions for Timely Posting <=365 d (20/208 events)
+  glm_timely_ph1      <- glm(posted_le_365 ~ is_ph1_exempt, data = sub_df_ph, family = binomial())
+  glm_timely_ph1_orig <- glm(posted_le_365 ~ is_ph1_exempt + is_originator_sp, data = sub_df_ph, family = binomial())
+  glm_timely_us_all   <- glm(posted_le_365 ~ is_us_site, data = sub_df, family = binomial())
+  glm_timely_ph24_orig <- glm(posted_le_365 ~ is_originator_sp, data = el_ph24, family = binomial())
+  glm_timely_ph24_us   <- glm(posted_le_365 ~ is_us_site, data = el_ph24, family = binomial())
 
   # Follow-up-adjusted & fixed common-horizon (730 d, 1095 d) Phase 2-4 sponsor sensitivities
   censor_dt <- as.Date("2026-12-13")
@@ -671,8 +857,17 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
     us_acts_external = list(n = as.integer(nrow(ext_us24)), posted = as.integer(sum(ext_us24$has_results)), pct = round(100 * mean(ext_us24$has_results), 1), timely_le365 = as.integer(sum(ext_us24$posted_le_365)), timely_pct = round(100 * mean(ext_us24$posted_le_365), 1)),
     fisher_us_acts_orig_vs_ext = list(or = safe_num(ft_orig_us24$estimate), p = safe_num(ft_orig_us24$p.value)),
     fisher_us_acts_orig_vs_ext_timely = list(or = safe_num(ft_orig_us24_timely$estimate), p = safe_num(ft_orig_us24_timely$p.value)),
-    logistic_all_adj_phase1 = extract_glm(glm_all, sub_df),
+    n_glm_all_phase_classified = as.integer(nrow(sub_df_ph)),
+    logistic_all_adj_phase1 = extract_glm(glm_all, sub_df_ph),
+    logistic_all_adj_phase1_incl_na = extract_glm(glm_all_incl_na, sub_df),
     logistic_ph24_covered = extract_glm(glm_ph24, el_ph24),
+    logistic_timely_le365_parsimonious = list(
+      ph1_univar_n207 = extract_glm(glm_timely_ph1, sub_df_ph),
+      ph1_plus_orig_n207 = extract_glm(glm_timely_ph1_orig, sub_df_ph),
+      us_site_univar_all = extract_glm(glm_timely_us_all, sub_df),
+      ph24_orig_univar = extract_glm(glm_timely_ph24_orig, el_ph24),
+      ph24_us_univar = extract_glm(glm_timely_ph24_us, el_ph24)
+    ),
     by_category_posting = by_cat_post,
     ph24_sponsor_common_horizon = list(
       median_fu_orig_yr = round(median(el_ph24$fu_post_pcd_yr[el_ph24$is_originator_sp == 1]), 2),
@@ -685,12 +880,13 @@ run_cfr42 <- function(sub_df, lag_col = "results_lag_days") {
 }
 
 cfr42_pcd_clock <- run_cfr42(pmr_pcd[pmr_pcd$eligible_results_posting == 1, ], lag_col = "results_lag_days")
+cfr42_strict_578_pcd_clock <- run_cfr42(pmr_prim[pmr_prim$eligible_results_posting == 1, ], lag_col = "results_lag_days")
 cfr42_cd_denom_pcd_clock <- run_cfr42(pmr_prim[pmr_prim$eligible_results_posting_strict_cd == 1, ], lag_col = "results_lag_days")
 cfr42_true_cd_clock <- run_cfr42(pmr_prim[pmr_prim$eligible_results_posting_strict_cd == 1, ], lag_col = "results_lag_days_cd")
 
 out <- list(
   r_version = R.version.string,
-  version_tag = "v3.3_esmo_open_r2_repaired",
+  version_tag = "2026.12",
   signed_paired_lags = list(
     ema_vs_fda_bc = ema_vs_fda,
     pmda_vs_fda_bc = pmda_vs_fda,
@@ -713,11 +909,13 @@ out <- list(
     paired_mcnemar_ema_vs_pmda = paired_auth_contrasts
   ),
   spl_cluster_bootstrap = spl_cluster_bootstrap,
+  label_revision_velocity_sensitivity = label_revision_velocity_sens,
   cox_labeling_vs_cmc = list(
     labeling_uni_accel = extract_cox(cox_lab_uni_acc),
     labeling_uni_priority = extract_cox(cox_lab_uni_pri),
     labeling_mv_priority = extract_cox(cox_lab_mv),
     labeling_mv_accel = extract_cox(cox_lab_mv_acc),
+    labeling_mv_accel_era_only = extract_cox(cox_lab_mv_acc_era),
     labeling_regular_only = extract_cox(cox_lab_reg),
     labeling_breast_first = extract_cox(cox_lab_bf),
     cmc_negctrl_uni_priority = extract_cox(cox_cmc_uni_pri),
@@ -748,8 +946,11 @@ out <- list(
     gray_test_by_pathway_comp_p = safe_num(ci_by_path$Tests["1", "pv"]),
     gray_test_by_pathway_term_p = safe_num(ci_by_path$Tests["2", "pv"]),
     fine_gray_completed = extract_crr(crr_comp),
+    fine_gray_completed_drug_cluster_boot_2000 = fg_boot_summary,
     fine_gray_completed_ref_ph3 = extract_crr(crr_comp_ref_ph3),
+    fine_gray_completed_ref_ph3_drug_cluster_boot_2000 = fg_boot_ref_ph3_summary,
     fine_gray_proportionality_logt = fg_ph_logt,
+    sensitivity_explicit_phase4 = sens_explicit_ph4,
     fine_gray_terminated = extract_crr(crr_term),
     fine_gray_terminated_excl_bridging = extract_crr(crr_term_no_asian),
     fine_gray_completed_regular_only = extract_crr(crr_comp_reg),
@@ -769,6 +970,7 @@ out <- list(
       fine_gray_completed = extract_crr(crr_comp_pcd)
     ),
     cfr42_transparency = cfr42_pcd_clock,
+    cfr42_transparency_strict_578_pcd_clock = cfr42_strict_578_pcd_clock,
     cfr42_transparency_cd_denom_pcd_clock = cfr42_cd_denom_pcd_clock,
     cfr42_transparency_true_cd_clock = cfr42_true_cd_clock,
     cfr42_transparency_strict_cd_clock = cfr42_true_cd_clock
@@ -779,7 +981,7 @@ writeLines(toJSON(out, auto_unbox = TRUE, pretty = TRUE, digits = 6, null = "nul
 if (!dir.exists(ver_dir)) dir.create(ver_dir, recursive = TRUE)
 capture.output(sessionInfo(), file = file.path(ver_dir, "r_session_info.txt"))
 cat(sprintf(
-  "R v3.3 R2 OK: EMA HL=%+.2fd (exact=%s, p=%.6f), PMDA HL=%+.2fd (exact=%s, p=%.6f), Disjoint53=%+.2fpp (p=%.4f), B1_active=%d:%d (p=%.5f), StrictN=%d (5yr Comp=%.2f%%), 42CFR_PCD=%d/%d (timely<=365d=%d/%d), CD_denom_PCD=%d/%d, True_CD=%d/%d\n",
+  "R verification OK: EMA HL=%+.2fd (exact=%s, p=%.6f), PMDA HL=%+.2fd (exact=%s, p=%.6f), Disjoint53=%+.2fpp (p=%.4f), B1_active=%d:%d (p=%.5f), StrictN=%d (5yr Comp=%.2f%%), 42CFR_PCD=%d/%d (timely<=365d=%d/%d), CD_denom_PCD=%d/%d, True_CD=%d/%d\n",
   ema_vs_fda$hl_median_days, ema_vs_fda$wilcoxon_exact_used, ema_vs_fda$wilcoxon_p,
   pmda_vs_fda$hl_median_days, pmda_vs_fda$wilcoxon_exact_used, pmda_vs_fda$wilcoxon_p,
   spl_cluster_bootstrap$disjoint_non_cohort_substance_clusters$diff_vs_orig_pp,

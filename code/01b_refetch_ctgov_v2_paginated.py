@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Article 41 (B20) — Full Exhaustive Paginated ClinicalTrials.gov REST API v2 Harvester
-Eliminates the final single-page (pageSize=100) truncation across all 26 breast cancer therapies
+Breast Cancer Tri-Agency Regulatory Audit — Full Exhaustive Paginated ClinicalTrials.gov REST API v2 Harvester
+Eliminates the single-page (pageSize=100) truncation across all 26 breast cancer therapies
 by iterating every page via nextPageToken (pageSize=1000, countTotal=true) and capturing
 explicit armsInterventionsModule.interventions names (preventing solvent-paclitaxel contamination
 in nab-paclitaxel / Abraxane). Recomputes cryptographic SHA-256 manifests.
@@ -15,10 +15,10 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = REPO_ROOT / "raw_data"
 VAL_DIR = RAW_DIR / "validation"
-VER_DIR = BASE_DIR / "_WORK" / "06_verification"
+VER_DIR = REPO_ROOT / "environment"
 
 UA = "Mozilla/5.0 (AcademicRegulatoryAudit/2.0; +https://pubmed.ncbi.nlm.nih.gov)"
 
@@ -198,7 +198,7 @@ def main():
     (RAW_DIR / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
     (VER_DIR / "raw_data_sha256.json").write_text(
         json.dumps({
-            "article": "Article 41 (B20)",
+            "article": "Breast Cancer Tri-Agency Regulatory Audit",
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "ctgov_pagination": "exhaustive_nextPageToken_zero_truncation",
             "file_count": len(sha_entries),

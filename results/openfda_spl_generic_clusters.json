@@ -1,0 +1,502 @@
+{
+  "total_facets": [
+    {
+      "term": "ESTRADIOL",
+      "count": 54
+    },
+    {
+      "term": "ANASTROZOLE",
+      "count": 33
+    },
+    {
+      "term": "DOCETAXEL",
+      "count": 24
+    },
+    {
+      "term": "FULVESTRANT",
+      "count": 24
+    },
+    {
+      "term": "PACLITAXEL",
+      "count": 22
+    },
+    {
+      "term": "RALOXIFENE HYDROCHLORIDE",
+      "count": 19
+    },
+    {
+      "term": "LETROZOLE",
+      "count": 18
+    },
+    {
+      "term": "CAPECITABINE",
+      "count": 17
+    },
+    {
+      "term": "ERIBULIN MESYLATE",
+      "count": 16
+    },
+    {
+      "term": "TAMOXIFEN CITRATE",
+      "count": 14
+    },
+    {
+      "term": "DOXORUBICIN HYDROCHLORIDE",
+      "count": 13
+    },
+    {
+      "term": "METHOTREXATE",
+      "count": 12
+    },
+    {
+      "term": "EXEMESTANE",
+      "count": 11
+    },
+    {
+      "term": "GEMCITABINE",
+      "count": 10
+    },
+    {
+      "term": "GEMCITABINE HYDROCHLORIDE",
+      "count": 8
+    },
+    {
+      "term": "ANASTROZOLE TABLETS",
+      "count": 7
+    },
+    {
+      "term": "DOCETAXEL ANHYDROUS",
+      "count": 7
+    },
+    {
+      "term": "EVEROLIMUS",
+      "count": 7
+    },
+    {
+      "term": "ESTROGENS, CONJUGATED",
+      "count": 6
+    },
+    {
+      "term": "DENOSUMAB",
+      "count": 5
+    },
+    {
+      "term": "LETROZOLE TABLETS",
+      "count": 5
+    },
+    {
+      "term": "DEXRAZOXANE",
+      "count": 4
+    },
+    {
+      "term": "DEXRAZOXANE FOR INJECTION",
+      "count": 4
+    },
+    {
+      "term": "LAPATINIB",
+      "count": 4
+    },
+    {
+      "term": "TALAZOPARIB",
+      "count": 4
+    },
+    {
+      "term": "METHYLTESTOSTERONE",
+      "count": 3
+    },
+    {
+      "term": "PACLITAXEL PROTEIN-BOUND PARTICLES",
+      "count": 3
+    },
+    {
+      "term": "PALBOCICLIB",
+      "count": 3
+    },
+    {
+      "term": "RALOXIFENE",
+      "count": 3
+    },
+    {
+      "term": "TETRAKIS(2-METHOXYISOBUTYLISOCYANIDE)COPPER(I) TETRAFLUOROBORATE",
+      "count": 3
+    },
+    {
+      "term": "TOREMIFENE CITRATE",
+      "count": 3
+    },
+    {
+      "term": "TRASTUZUMAB",
+      "count": 3
+    },
+    {
+      "term": "DENOSUMAB-BMWO",
+      "count": 2
+    },
+    {
+      "term": "MARGETUXIMAB-CMKB",
+      "count": 2
+    },
+    {
+      "term": "METHOTREXATE SODIUM",
+      "count": 2
+    },
+    {
+      "term": "PAMIDRONATE DISODIUM",
+      "count": 2
+    },
+    {
+      "term": "TECHNETIUM TC 99M SESTAMIBI",
+      "count": 2
+    },
+    {
+      "term": "TESTOSTERONE ENANTHATE",
+      "count": 2
+    },
+    {
+      "term": "VEPDEGESTRANT",
+      "count": 2
+    },
+    {
+      "term": "ABEMACICLIB",
+      "count": 1
+    },
+    {
+      "term": "ADO-TRASTUZUMAB EMTANSINE",
+      "count": 1
+    },
+    {
+      "term": "ALPELISIB",
+      "count": 1
+    },
+    {
+      "term": "CAMIZESTRANT",
+      "count": 1
+    },
+    {
+      "term": "CAPIVASERTIB",
+      "count": 1
+    },
+    {
+      "term": "DATOPOTAMAB DERUXTECAN",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-ADET",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-DESU",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-KYQQ",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-MOBZ",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-QBDE",
+      "count": 1
+    },
+    {
+      "term": "DOXORUBICIN",
+      "count": 1
+    },
+    {
+      "term": "ELACESTRANT",
+      "count": 1
+    },
+    {
+      "term": "EPIRUBICIN HYDROCHLORIDE",
+      "count": 1
+    },
+    {
+      "term": "FAM-TRASTUZUMAB DERUXTECAN-NXKI",
+      "count": 1
+    },
+    {
+      "term": "FLUOROESTRADIOL F 18",
+      "count": 1
+    },
+    {
+      "term": "GEDATOLISIB",
+      "count": 1
+    },
+    {
+      "term": "GIREDESTRANT",
+      "count": 1
+    },
+    {
+      "term": "GOSERELIN",
+      "count": 1
+    },
+    {
+      "term": "IMLUNESTRANT",
+      "count": 1
+    },
+    {
+      "term": "INAVOLISIB",
+      "count": 1
+    },
+    {
+      "term": "IXABEPILONE",
+      "count": 1
+    },
+    {
+      "term": "KIT FOR THE PREPARATION OF TECHNETIUM TC99M SESTAMIBI",
+      "count": 1
+    },
+    {
+      "term": "NERATINIB",
+      "count": 1
+    },
+    {
+      "term": "OLAPARIB",
+      "count": 1
+    },
+    {
+      "term": "ONTRUZANT",
+      "count": 1
+    },
+    {
+      "term": "PACLITAXEL (AIBUMIN-BOUND)",
+      "count": 1
+    },
+    {
+      "term": "PEGULICIANINE",
+      "count": 1
+    },
+    {
+      "term": "PEMBROLIZUMAB",
+      "count": 1
+    },
+    {
+      "term": "PEMBROLIZUMAB AND BERAHYALURONIDASE ALFA-PMPH",
+      "count": 1
+    },
+    {
+      "term": "PERTUZUMAB",
+      "count": 1
+    },
+    {
+      "term": "PERTUZUMAB, TRASTUZUMAB, AND HYALURONIDASE-ZZXF",
+      "count": 1
+    },
+    {
+      "term": "RIBOCICLIB",
+      "count": 1
+    },
+    {
+      "term": "SACITUZUMAB GOVITECAN",
+      "count": 1
+    },
+    {
+      "term": "TECHNETIUM TC 99M SULFUR COLLOID",
+      "count": 1
+    },
+    {
+      "term": "TECHNETIUM TC 99M SULFUR COLLOID KIT",
+      "count": 1
+    },
+    {
+      "term": "TILMANOCEPT",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB AND HYALURONIDASE-OYSK",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-ANNS",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-DKST",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-QYYP",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-STRF",
+      "count": 1
+    },
+    {
+      "term": "TUCATINIB",
+      "count": 1
+    }
+  ],
+  "bw_facets": [
+    {
+      "term": "ESTRADIOL",
+      "count": 54
+    },
+    {
+      "term": "DOCETAXEL",
+      "count": 24
+    },
+    {
+      "term": "PACLITAXEL",
+      "count": 22
+    },
+    {
+      "term": "RALOXIFENE HYDROCHLORIDE",
+      "count": 19
+    },
+    {
+      "term": "CAPECITABINE",
+      "count": 17
+    },
+    {
+      "term": "TAMOXIFEN CITRATE",
+      "count": 14
+    },
+    {
+      "term": "DOXORUBICIN HYDROCHLORIDE",
+      "count": 13
+    },
+    {
+      "term": "METHOTREXATE",
+      "count": 12
+    },
+    {
+      "term": "DOCETAXEL ANHYDROUS",
+      "count": 7
+    },
+    {
+      "term": "ESTROGENS, CONJUGATED",
+      "count": 6
+    },
+    {
+      "term": "DENOSUMAB",
+      "count": 5
+    },
+    {
+      "term": "LAPATINIB",
+      "count": 4
+    },
+    {
+      "term": "PACLITAXEL PROTEIN-BOUND PARTICLES",
+      "count": 3
+    },
+    {
+      "term": "RALOXIFENE",
+      "count": 3
+    },
+    {
+      "term": "TOREMIFENE CITRATE",
+      "count": 3
+    },
+    {
+      "term": "TRASTUZUMAB",
+      "count": 3
+    },
+    {
+      "term": "DENOSUMAB-BMWO",
+      "count": 2
+    },
+    {
+      "term": "MARGETUXIMAB-CMKB",
+      "count": 2
+    },
+    {
+      "term": "METHOTREXATE SODIUM",
+      "count": 2
+    },
+    {
+      "term": "ADO-TRASTUZUMAB EMTANSINE",
+      "count": 1
+    },
+    {
+      "term": "CAMIZESTRANT",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-ADET",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-DESU",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-KYQQ",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-MOBZ",
+      "count": 1
+    },
+    {
+      "term": "DENOSUMAB-QBDE",
+      "count": 1
+    },
+    {
+      "term": "DOXORUBICIN",
+      "count": 1
+    },
+    {
+      "term": "EPIRUBICIN HYDROCHLORIDE",
+      "count": 1
+    },
+    {
+      "term": "FAM-TRASTUZUMAB DERUXTECAN-NXKI",
+      "count": 1
+    },
+    {
+      "term": "IXABEPILONE",
+      "count": 1
+    },
+    {
+      "term": "ONTRUZANT",
+      "count": 1
+    },
+    {
+      "term": "PACLITAXEL (AIBUMIN-BOUND)",
+      "count": 1
+    },
+    {
+      "term": "PEGULICIANINE",
+      "count": 1
+    },
+    {
+      "term": "PERTUZUMAB",
+      "count": 1
+    },
+    {
+      "term": "PERTUZUMAB, TRASTUZUMAB, AND HYALURONIDASE-ZZXF",
+      "count": 1
+    },
+    {
+      "term": "SACITUZUMAB GOVITECAN",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB AND HYALURONIDASE-OYSK",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-ANNS",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-DKST",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-QYYP",
+      "count": 1
+    },
+    {
+      "term": "TRASTUZUMAB-STRF",
+      "count": 1
+    },
+    {
+      "term": "TUCATINIB",
+      "count": 1
+    }
+  ]
+}
