@@ -1,4 +1,4 @@
-# Regulatory divergence in breast cancer drug approvals, prescribing eligibility, safety labeling, and postmarketing studies across the FDA, EMA, and PMDA
+# Differences in Prescribing Criteria for Breast Cancer Drugs Approved in Both the US and the EU
 
 Reproducible tri-agency regulatory data-harvesting scripts, approval-lag and safety-labeling divergence analyses, exhaustive paginated ClinicalTrials.gov postmarketing study completion competing-risks models (including 2,000-replicate whole-drug-cluster Fine–Gray bootstrapping and timely results-posting models) in Python and R, vector figure-generation code, and frozen derived analytic tables accompanying the study above. All inputs derive exclusively from open-access US FDA, EU EMA, Japan PMDA, UK MHRA, and ClinicalTrials.gov public records.
 
