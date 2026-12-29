@@ -295,7 +295,7 @@ def parse_pmda_revisions():
                 parsed_ds = [parse_pmda_date(x) for x in m_all if parse_pmda_date(x)]
                 if parsed_ds:
                     last_date = min(parsed_ds)
-            full = " | ".join(texts)
+            full = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", " | ".join(texts))
             fl = full.lower()
             for brand, fn in PMDA_REV_RULES.items():
                 if fn(fl):

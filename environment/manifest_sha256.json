@@ -15,8 +15,8 @@
     },
     {
       "path": "code/02_analyze_b20.py",
-      "bytes": 111728,
-      "sha256": "f18e56e8e224f58a3b4c3d8fcddc55b1faf104073229eeb8a89944712c461cde"
+      "bytes": 111771,
+      "sha256": "ceaf9a632be23c4ed559d6d371726a96dbbd7e9703677c2db1f6670bd33b6481"
     },
     {
       "path": "code/02b_r_b20_surv_cmprsk.R",
@@ -25,8 +25,8 @@
     },
     {
       "path": "code/04_make_figures.py",
-      "bytes": 50516,
-      "sha256": "84444cb16c314252affb7cf28dc3f4b1f3e1993574965cdc36b39dbedac08318"
+      "bytes": 50555,
+      "sha256": "b6c21bf74cd0fd969d68e475675e098b4339fd5c1a687e6ce1a3ed4592b5dea3"
     },
     {
       "path": "results/b20_biomarker_discordance_26nmes.csv",
@@ -60,8 +60,8 @@
     },
     {
       "path": "results/b20_pmda_precautions_revisions.csv",
-      "bytes": 4516,
-      "sha256": "59e736fce2c831be486427e86b4cf287be726838e010a854f5bdaaaed9864b69"
+      "bytes": 4513,
+      "sha256": "38f9401bb4f16f55ce0001de8006d83141d236cf16bcda00b5de01a4cf634f3f"
     },
     {
       "path": "results/ema_smpc_24_parsed.json",

@@ -896,7 +896,7 @@ def build_figure_s2(M, df_m):
 def main():
     M = json.loads((RES_DIR / "master_results.json").read_text(encoding="utf-8"))
     df_m = pd.read_csv(RES_DIR / "b20_master_26nmes.csv")
-    df_d = pd.read_csv(RES_DIR / "b20_dated_label_divergence_26nmes.csv")
+    df_d = pd.read_csv(RES_DIR / "b20_dated_label_divergence_26nmes.csv", keep_default_na=False, na_values=[""])
     df_p = pd.read_csv(RES_DIR / "b20_ctgov_postmarketing_studies.csv")
 
     # Remove stale Figure_4.pdf & Figure_5.pdf if present
